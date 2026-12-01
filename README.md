@@ -8,7 +8,7 @@ Personal portfolio site with project showcase, resume download and an AI assista
 |---|---|
 | `index.html` | The whole site: markup, styles (Tailwind via CDN) and page scripts |
 | `api/chat.js` | Vercel serverless function behind the chat widget; calls Gemini with the server-side key |
-| `api/knowledge.js` | The assistant's system prompt (site content and projects) |
+| `api/_knowledge.js` | The assistant's system prompt (site content and projects) |
 | `Ahmad_Ibrahim_Resume.pdf` | Resume served for download |
 | `vercel.json` | Vercel settings |
 
@@ -33,4 +33,4 @@ vercel env add GEMINI_API_KEY production
 
 ## Updating the assistant
 
-Edit `api/knowledge.js` when projects or experience change, so the assistant's answers match the page.
+Edit `api/_knowledge.js` when projects or experience change, so the assistant's answers match the page.

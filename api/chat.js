@@ -2,7 +2,7 @@
 // Proxies the portfolio assistant to Gemini 2.5 Flash so the API key stays on the server.
 // The key is read from the GEMINI_API_KEY environment variable and is never sent to the browser.
 
-const SYSTEM_INSTRUCTION = require('./knowledge');
+const SYSTEM_INSTRUCTION = require('./_knowledge');
 
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
 const MAX_TURNS = 20;          // conversation turns kept per request
