@@ -11,22 +11,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        'brand-bg': '#0B0B0C',
-                        'brand-card': '#17181B',
-                        'brand-card-hover': '#1E2025',
-                        'brand-border': 'rgba(255, 255, 255, 0.08)',
-                        'brand-primary': '#3B82F6',
-                        'brand-primary-hover': '#2563EB',
-                        'brand-text': '#F5F5F5',
-                        'brand-muted': '#A3A3A3',
-                        'brand-dim': '#737373',
-                    },
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
@@ -37,1436 +26,867 @@
     </script>
 
     <style>
+        /* ==========================================================
+           Spatial (glass) design tokens
+           ========================================================== */
         :root {
-            --color-bg: #0B0B0C;
-            --color-card: #17181B;
-            --color-card-hover: #1E2025;
-            --color-border: rgba(255, 255, 255, 0.08);
-            --color-primary: #3B82F6;
-            --color-primary-hover: #2563EB;
-            --color-text: #F5F5F5;
-            --color-muted: #A3A3A3;
-            --color-dim: #737373;
+            --text: #ffffff;
+            --text-2: rgba(235, 235, 245, 0.74);
+            --text-3: rgba(235, 235, 245, 0.52);
+            --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
+            --glass-border: rgba(255, 255, 255, 0.22);
+            --tile: rgba(255, 255, 255, 0.08);
+            --tile-hover: rgba(255, 255, 255, 0.14);
+            --tile-border: rgba(255, 255, 255, 0.12);
+            --well: rgba(18, 16, 28, 0.34);
+            --accent: #a5b4fc;
+            --orb: linear-gradient(135deg, #7c8cff 0%, #b57bf5 50%, #f29ad8 100%);
+            --live: #34d399;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--color-bg);
-            color: var(--color-text);
+            color: var(--text);
             font-family: 'Inter', system-ui, sans-serif;
+            background: #16151c;
             overflow-x: hidden;
             min-height: 100vh;
-            background-image: radial-gradient(circle at 50% 0, rgba(255, 255, 255, 0.03) 0, transparent 60%);
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+        /* ---------- Environment: dusk sky, mountains, horizon glow, floor ---------- */
+        .scene {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+            background: linear-gradient(180deg,
+                #1a2340 0%, #222b49 26%, #35395a 44%, #5b5269 54%, #866871 59%, #9b7670 62%,
+                #3a3440 62.6%, #2a2731 70%, #1d1b23 84%, #141318 100%);
         }
-        ::-webkit-scrollbar-track {
-            background: var(--color-bg);
+        .scene .mountains { position: absolute; left: 0; right: 0; bottom: 37.4%; width: 100%; height: 22%; }
+        .scene .glow {
+            position: absolute; left: 50%; top: 62%; width: min(1100px, 90vw); height: 340px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(ellipse at center, rgba(255, 176, 140, 0.38), rgba(255, 150, 120, 0.12) 45%, transparent 72%);
+            filter: blur(10px);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #2a2a2a;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #404040;
-        }
-
-        /* Card Graphite */
-        .card-graphite {
-            background: var(--color-card);
-            border: 1px solid var(--color-border);
-            border-radius: 18px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-        .card-graphite:hover {
-            background: var(--color-card-hover);
-            border-color: rgba(255, 255, 255, 0.15);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
+        .scene .floor {
+            position: absolute; left: 0; right: 0; top: 62.6%; bottom: 0;
+            background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 150px);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 55%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 55%, transparent 100%);
         }
 
-        /* Tech Chip */
-        .tech-chip {
-            padding: 4px 12px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--color-border);
-            border-radius: 9999px;
-            font-size: 0.75rem;
-            color: var(--color-muted);
+        /* ---------- Glass window ---------- */
+        .glass {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 44px;
+            -webkit-backdrop-filter: blur(40px) saturate(150%);
+            backdrop-filter: blur(40px) saturate(150%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 30px 80px rgba(0, 0, 0, 0.35);
+        }
+        .window { position: relative; }
+        /* window chrome: "•••" above and a grab bar below */
+        .window-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 14px; }
+        .window-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); }
+        .grabber { width: min(140px, 30%); height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.38); margin: 16px auto 0; }
+
+        .tile {
+            background: var(--tile);
+            border: 1px solid var(--tile-border);
+            border-radius: 26px;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+        a.tile:hover { background: var(--tile-hover); border-color: rgba(255, 255, 255, 0.22); }
+        .well { background: var(--well); border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.06); }
+
+        .eyebrow { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-2); font-weight: 500; }
+        .muted { color: var(--text-2); }
+        .dim { color: var(--text-3); }
+
+        /* ---------- Pills, chips, buttons ---------- */
+        .chip {
+            display: inline-block; padding: 6px 14px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.92); font-size: 0.8rem; font-weight: 500;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+        .chip-sm { padding: 3px 10px; font-size: 0.72rem; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 999px;
+            font-weight: 600; font-size: 0.98rem; cursor: pointer; text-decoration: none;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-light { background: rgba(255, 255, 255, 0.94); color: #15131d; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+        .btn-light:hover { background: #fff; }
+        .btn-glass { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.16); }
+        .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
+
+        .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); font-size: 0.9rem; }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 10px rgba(52, 211, 153, 0.8); }
+
+        .orb {
+            display: flex; align-items: center; justify-content: center; border-radius: 50%;
+            background: var(--orb); color: #fff; font-weight: 700;
+            box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.45), 0 16px 40px rgba(181, 123, 245, 0.45);
+        }
+
+        .filter-btn {
+            padding: 7px 15px; border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--text-2);
             transition: all 0.2s ease;
-            font-family: 'JetBrains Mono', monospace;
-            display: inline-block;
         }
-        .tech-chip:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.2);
-            color: var(--color-text);
+        .filter-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+        .filter-btn.is-active { background: rgba(255, 255, 255, 0.94); color: #15131d; border-color: transparent; }
+
+        .card-link { display: inline-flex; align-items: center; gap: 7px; font-size: 0.9rem; color: var(--text-2); transition: color 0.2s; }
+        .card-link:hover { color: #fff; }
+
+        .bullet { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); margin-top: 8px; flex-shrink: 0; }
+
+        /* ---------- Hero: spatial layout (tilted side windows) ---------- */
+        @media (min-width: 1280px) {
+            .hero-stage { perspective: 1800px; }
+            .tilt-left { transform: rotateY(16deg); transform-origin: right center; }
+            .tilt-right { transform: rotateY(-16deg); transform-origin: left center; }
         }
 
-        /* Buttons */
-        .btn-primary {
-            background: var(--color-primary);
-            color: #fff;
-            font-weight: 500;
-            padding: 12px 24px;
-            border-radius: 12px;
-            transition: all 0.2s ease;
-            border: 1px solid transparent;
-            cursor: pointer;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
+        /* Tab-bar ornament */
+        .ornament { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 999px; }
+        .ornament a {
+            width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: rgba(255, 255, 255, 0.85); transition: background 0.2s;
         }
-        .btn-primary:hover {
-            background: var(--color-primary-hover);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
-        }
+        .ornament a:hover, .ornament a.is-current { background: rgba(255, 255, 255, 0.18); }
 
-        .btn-outline {
-            background: transparent;
-            color: var(--color-text);
-            font-weight: 500;
-            padding: 12px 24px;
-            border-radius: 12px;
-            border: 1px solid var(--color-border);
-            cursor: pointer;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-        }
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
+        /* Ask bar */
+        .ask-bar { display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 18px; border-radius: 999px; }
+        .ask-bar input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #fff; font-size: 1.05rem; }
+        .ask-bar input::placeholder { color: rgba(255, 255, 255, 0.82); }
+        .ask-send { width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: #15131d; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .ask-send:hover { background: #fff; }
 
-        /* Pulse Radar & Floating Animations */
-        @keyframes ping-slow {
-            0% { transform: scale(1); opacity: 0.6; }
-            100% { transform: scale(1.6); opacity: 0; }
-        }
-        .ping-slow {
-            animation: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
+        /* Top nav (hidden while the hero is in view on wide screens) */
+        #navbar { transition: opacity 0.3s ease, transform 0.3s ease; }
+        #navbar.nav-away { opacity: 0; transform: translateY(-120%); pointer-events: none; }
 
-        /* Reveal on scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s cubic-bezier(0.2, 0, 0, 1), transform 0.6s cubic-bezier(0.2, 0, 0, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        /* ---------- Chat window ---------- */
+        .chat-window { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: bottom right; }
+        .chat-hidden { opacity: 0; transform: scale(0.92) translateY(20px); pointer-events: none; visibility: hidden; }
+        .chat-visible { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; visibility: visible; }
+        .chat-panel { background: linear-gradient(180deg, rgba(58, 56, 80, 0.82), rgba(34, 32, 46, 0.9)); }
+        .bubble { max-width: 85%; padding: 12px 15px; font-size: 0.875rem; line-height: 1.6; border-radius: 20px; }
+        .bubble-bot { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.1); border-top-left-radius: 6px; color: #fff; }
+        .bubble-user { background: rgba(255, 255, 255, 0.94); color: #15131d; border-top-right-radius: 6px; }
+        .chat-bubble-bot strong { color: #c7d2fe; font-weight: 600; }
+        .chat-bubble-bot code { background: rgba(0, 0, 0, 0.3); padding: 1px 5px; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+        .chat-bubble-bot pre { background: rgba(0, 0, 0, 0.35); padding: 8px 12px; border-radius: 10px; overflow-x: auto; margin: 6px 0; }
+        .chat-bubble-bot a { color: #c7d2fe; text-decoration: underline; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { scrollbar-width: none; }
 
-        /* Chat Widget Transitions */
-        .chat-window {
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            transform-origin: bottom right;
-        }
-        .chat-hidden {
-            opacity: 0;
-            transform: scale(0.92) translateY(20px);
-            pointer-events: none;
-            visibility: hidden;
-        }
-        .chat-visible {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-            pointer-events: auto;
-            visibility: visible;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #16151c; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 4px; }
 
-        /* Chat Markdown Styles */
-        .chat-bubble-bot strong {
-            color: #60a5fa;
-            font-weight: 600;
-        }
-        .chat-bubble-bot code {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 1px 5px;
-            border-radius: 4px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85em;
-            color: #93c5fd;
-        }
-        .chat-bubble-bot pre {
-            background: #0d0e11;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 8px 12px;
-            border-radius: 8px;
-            overflow-x: auto;
-            margin: 6px 0;
-        }
-        .chat-bubble-bot a {
-            color: #60a5fa;
-            text-decoration: underline;
-        }
-
-        /* Blinking Cursor */
-        .cursor-blink:after {
-            content: "|";
-            animation: blink 1s step-end infinite;
-            color: var(--color-primary);
-            margin-left: 2px;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* Cyber Blueprint Grid on Dark Background */
-        .bg-grid-pattern {
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-            background-size: 42px 42px;
-            mask-image: radial-gradient(ellipse 95% 75% at 50% 30%, black 55%, transparent 98%);
-            -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 30%, black 55%, transparent 98%);
-            pointer-events: none;
-        }
-
-        /* Ambient Glowing Dark Orbs */
-        .ambient-orb {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: orbFloat 14s ease-in-out infinite alternate;
-        }
-
-        @keyframes orbFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(30px, -30px) scale(1.12); }
-            100% { transform: translate(-25px, 20px) scale(0.95); }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
         }
     </style>
 </head>
 
-<body class="bg-brand-bg min-h-screen text-white overflow-x-hidden relative">
+<body>
 
-    <!-- Enhanced Dark AI Background Ecosystem -->
-    <div class="fixed inset-0 z-0 overflow-hidden bg-[#070709] pointer-events-none" id="bg-wrapper">
-        <!-- 1. Deep Ambient Glowing Orbs -->
-        <div class="ambient-orb" style="top: -5%; right: -5%; width: 750px; height: 750px; background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 70%); filter: blur(90px);"></div>
-        <div class="ambient-orb" style="top: 35%; left: -10%; width: 680px; height: 680px; background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 70%); filter: blur(100px); animation-delay: -6s;"></div>
-        <div class="ambient-orb" style="bottom: 5%; right: 10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(34, 211, 238, 0.15) 0%, transparent 70%); filter: blur(90px); animation-delay: -10s;"></div>
-
-        <!-- 2. Cyber Matrix Blueprint Grid -->
-        <div class="absolute inset-0 bg-grid-pattern"></div>
-
-        <!-- 3. Interactive Neural Network Canvas -->
-        <canvas id="bg-canvas" class="absolute inset-0 w-full h-full"></canvas>
-
-        <!-- 4. Mouse Tracking Radial Spotlight Glow -->
-        <div id="mouse-spotlight" class="absolute inset-0 transition-all duration-150"></div>
-
-        <!-- 5. Vignette Shadow Gradients -->
-        <div class="absolute inset-0 bg-gradient-to-b from-[#070709]/70 via-transparent to-[#070709]/80"></div>
+    <!-- Environment -->
+    <div class="scene" aria-hidden="true">
+        <svg class="mountains" viewBox="0 0 1600 220" preserveAspectRatio="none">
+            <path d="M0 220 L0 150 L120 120 L230 140 L340 95 L470 130 L560 110 L640 140 L760 100 L880 135 L1000 90 L1120 125 L1220 105 L1330 140 L1440 115 L1600 135 L1600 220 Z" fill="rgba(70, 58, 80, 0.55)"/>
+            <path d="M0 220 L0 175 L160 150 L300 170 L420 140 L560 168 L700 150 L860 172 L980 150 L1120 170 L1260 148 L1400 168 L1600 155 L1600 220 Z" fill="rgba(95, 74, 88, 0.6)"/>
+        </svg>
+        <div class="glow"></div>
+        <div class="floor"></div>
     </div>
 
     <!-- Top Navigation -->
-    <nav class="fixed top-0 w-full z-50 transition-all duration-300 bg-brand-bg/85 backdrop-blur-xl border-b border-white/5" id="navbar">
-        <div class="w-full max-w-[1500px] mx-auto px-6 md:px-12 py-4 flex justify-between items-center">
-            <a href="#home" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                Ahmad<span class="text-white/40 text-sm font-normal hidden sm:inline">AI/ML Engineer</span>
+    <nav id="navbar" class="fixed top-4 inset-x-0 z-50 px-4">
+        <div class="glass max-w-[1100px] mx-auto px-5 md:px-7 py-3 flex justify-between items-center" style="border-radius: 999px;">
+            <a href="#home" class="text-lg font-bold tracking-tight flex items-center gap-2">
+                Ahmad<span class="dim text-sm font-normal hidden sm:inline">AI/ML Engineer</span>
             </a>
-            
-            <div class="hidden md:flex items-center gap-8">
-                <a href="#projects" class="text-sm font-medium transition-colors duration-200 text-brand-muted hover:text-white">Projects</a>
-                <a href="#skills" class="text-sm font-medium transition-colors duration-200 text-brand-muted hover:text-white">Skills</a>
-                <a href="#experience" class="text-sm font-medium transition-colors duration-200 text-brand-muted hover:text-white">Experience</a>
-                <a href="#about" class="text-sm font-medium transition-colors duration-200 text-brand-muted hover:text-white">About</a>
-                <a href="#contact" class="text-sm font-medium transition-colors duration-200 text-brand-muted hover:text-white">Contact</a>
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="#projects" class="muted hover:text-white transition">Projects</a>
+                <a href="#skills" class="muted hover:text-white transition">Skills</a>
+                <a href="#experience" class="muted hover:text-white transition">Experience</a>
+                <a href="#about" class="muted hover:text-white transition">About</a>
+                <a href="#contact" class="muted hover:text-white transition">Contact</a>
             </div>
-
-            <div class="flex items-center gap-3">
-                <a href="Ahmad_Ibrahim_Resume.pdf" download="Ahmad_Ibrahim_Resume.pdf"
-                    class="text-xs font-mono px-3.5 py-1.5 rounded-full border border-brand-border bg-white/[0.03] text-brand-muted hover:text-white hover:border-white/20 transition flex items-center gap-1.5">
-                    <i class="fas fa-arrow-down text-[11px]"></i>
-                    <span>Resume</span>
+            <div class="flex items-center gap-2">
+                <a href="Ahmad_Ibrahim_Resume.pdf" download="Ahmad_Ibrahim_Resume.pdf" class="btn btn-glass !py-2 !px-4 text-xs">
+                    <i class="fas fa-arrow-down text-[11px]"></i><span>Resume</span>
                 </a>
-                <button id="nav-chat-btn"
-                    class="text-xs font-mono px-3.5 py-1.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 text-brand-primary hover:bg-brand-primary hover:text-white transition flex items-center gap-1.5">
-                    <i class="fas fa-robot text-xs"></i>
-                    <span class="hidden sm:inline">Assistant</span>
+                <button id="nav-chat-btn" class="btn btn-light !py-2 !px-4 text-xs" aria-label="Open assistant">
+                    <span>✦</span><span class="hidden sm:inline">Assistant</span>
                 </button>
-                <div class="hidden sm:flex items-center gap-2 ml-1">
-                    <a href="https://linkedin.com/in/ahmad-ibrahim-226426322" target="_blank" rel="noopener noreferrer" class="p-2 text-brand-muted hover:text-white transition" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in text-sm"></i>
-                    </a>
-                    <a href="mailto:ai7031792@gmail.com" class="p-2 text-brand-muted hover:text-white transition" aria-label="Email">
-                        <i class="fas fa-envelope text-sm"></i>
-                    </a>
-                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative min-h-screen flex items-center overflow-hidden bg-transparent pt-24 pb-16 z-10">
-        <div class="relative z-10 w-full max-w-[1500px] mx-auto px-6 md:px-12 py-12 grid md:grid-cols-[1.2fr_1fr] gap-12 items-center">
-            
-            <!-- Left Info Column -->
-            <div class="reveal visible">
-                <p class="text-brand-muted text-lg md:text-xl font-medium mb-3">Hi, I'm</p>
-                <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight tracking-tight">
-                    <span class="text-brand-text block">Ahmad</span>
-                    <span class="text-brand-primary block">Ibrahim</span>
-                </h1>
-                
-                <p class="text-xl md:text-2xl font-medium mb-6 text-brand-text flex items-center flex-wrap">
-                    <span>AI &amp; ML Engineer&nbsp;—&nbsp;</span>
-                    <span id="typewriter-role" class="text-brand-primary font-mono text-lg md:text-xl"></span>
-                    <span class="cursor-blink"></span>
-                </p>
+    <main class="relative z-10">
 
-                <p class="text-brand-muted leading-relaxed mb-6 max-w-lg text-base">
-                    Building production-grade AI systems that solve real-world problems. Experienced in autonomous multi-agent architectures (<strong>LangGraph</strong>), multimodal product search (<strong>CLIP &amp; BLIP-2</strong>), RAG systems, and scalable ML pipelines.
-                </p>
+    <!-- ===================== Hero: spatial scene ===================== -->
+    <section id="home" class="min-h-screen flex flex-col justify-center pt-28 xl:pt-16 pb-16 px-4 md:px-8">
+        <div class="hero-stage w-full max-w-[1720px] mx-auto grid xl:grid-cols-[minmax(0,1fr)_76px_minmax(0,2.15fr)_minmax(0,1fr)] gap-6 xl:gap-7 items-center">
 
-                <p class="text-brand-primary font-medium mb-10 text-lg">
-                    "My work is my proof."
-                </p>
-
-                <div class="flex flex-wrap gap-4 mb-8">
-                    <a href="Ahmad_Ibrahim_Resume.pdf" download="Ahmad_Ibrahim_Resume.pdf" class="btn-primary">
-                        <i class="fas fa-download text-sm"></i>
-                        <span>Download CV</span>
-                    </a>
-                    <a href="#projects" class="btn-outline">
-                        <span>View My Work</span>
-                        <i class="fas fa-arrow-right text-xs"></i>
-                    </a>
-                    <button onclick="openChatWithPrompt('Tell me about Ahmad\'s core AI skills and projects')" class="btn-outline">
-                        <i class="fas fa-sparkles text-brand-primary text-xs"></i>
-                        <span>Ask AI</span>
-                    </button>
-                </div>
-
-                <!-- Social Links -->
-                <div class="flex items-center gap-4">
-                    <a href="https://linkedin.com/in/ahmad-ibrahim-226426322" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-                        class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 border border-brand-border bg-[#111214] hover:bg-[#1A1B1E] hover:border-[rgba(255,255,255,0.15)] text-brand-muted hover:text-brand-text group">
-                        <i class="fab fa-linkedin-in text-base group-hover:scale-110 transition-transform"></i>
-                    </a>
-                    <a href="mailto:ai7031792@gmail.com" aria-label="Email"
-                        class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 border border-brand-border bg-[#111214] hover:bg-[#1A1B1E] hover:border-[rgba(255,255,255,0.15)] text-brand-muted hover:text-brand-text group">
-                        <i class="fas fa-envelope text-base group-hover:scale-110 transition-transform"></i>
-                    </a>
-                    <div class="flex items-center gap-2 pl-3 text-xs font-mono text-brand-muted">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Available for Opportunities</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Circular Radar Graphic -->
-            <div class="flex justify-center md:justify-end items-center relative reveal visible">
-                <div class="relative flex items-center justify-center w-full max-w-[460px] aspect-square">
-                    
-                    <!-- Outer concentric ring -->
-                    <div class="absolute inset-0 rounded-full border border-[rgba(255,255,255,0.03)]" style="background-image: repeating-conic-gradient(from 0deg, transparent 0deg 9deg, rgba(255,255,255,0.02) 9deg 10deg), repeating-radial-gradient(circle, transparent 0, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px)"></div>
-                    
-                    <!-- Middle ring -->
-                    <div class="absolute inset-[15%] rounded-full border border-[rgba(255,255,255,0.05)]"></div>
-                    
-                    <!-- Inner Core Badge -->
-                    <div class="absolute inset-[26%] rounded-full border border-[rgba(255,255,255,0.1)] bg-[#111214] shadow-2xl overflow-hidden z-10 flex flex-col items-center justify-center p-6 text-center">
-                        <div class="w-16 h-16 rounded-2xl bg-brand-primary/10 border border-brand-primary/30 flex items-center justify-center text-brand-primary text-2xl mb-3 shadow-lg shadow-brand-primary/20">
-                            <i class="fas fa-microchip"></i>
-                        </div>
-                        <div class="text-xl font-bold text-brand-text tracking-tight">Ahmad Ibrahim</div>
-                        <div class="text-xs font-mono text-brand-primary mt-1">AI / ML Engineer</div>
-                        <div class="mt-3 flex items-center gap-1 text-[11px] font-mono text-brand-dim">
-                            <i class="fas fa-location-dot text-brand-primary text-[10px]"></i>
-                            <span>Lahore, Pakistan</span>
-                        </div>
-                    </div>
-
-                    <!-- 4 Orbiting Electric Blue Nodes -->
-                    <div class="absolute top-[15%] left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-brand-primary shadow-[0_0_10px_rgba(59,130,246,0.9)] z-20 animate-pulse"></div>
-                    <div class="absolute bottom-[15%] left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-brand-primary shadow-[0_0_10px_rgba(59,130,246,0.9)] z-20 animate-pulse"></div>
-                    <div class="absolute left-[15%] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-brand-primary shadow-[0_0_10px_rgba(59,130,246,0.9)] z-20 animate-pulse"></div>
-                    <div class="absolute right-[15%] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-brand-primary shadow-[0_0_10px_rgba(59,130,246,0.9)] z-20 animate-pulse"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Scroll indicator -->
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none opacity-60">
-            <span class="text-[10px] tracking-widest text-brand-dim uppercase font-mono">Scroll</span>
-            <div class="w-px h-6 bg-gradient-to-b from-brand-dim to-transparent"></div>
-        </div>
-    </section>
-
-    <!-- Featured Projects Section -->
-    <section id="projects" class="py-28 px-6 relative bg-transparent z-10">
-        <div class="w-full max-w-[1500px] mx-auto px-6 md:px-12 relative z-10">
-            
-            <div class="mb-16 reveal visible">
-                <div class="flex items-center gap-4 mb-4">
-                    <p class="text-brand-primary font-mono text-sm uppercase tracking-widest">// featured work</p>
-                    <div class="h-px bg-brand-border flex-grow max-w-[200px]"></div>
-                </div>
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <h2 class="text-4xl md:text-5xl font-bold text-brand-text">Featured Projects</h2>
-                    <p class="text-brand-muted max-w-sm text-sm">Production systems built from concept to scale. Each project demonstrates real-world problem-solving with measurable impact.</p>
-                </div>
-            </div>
-
-            <!-- Filter Buttons -->
-            <div class="flex flex-wrap gap-2 mb-12 reveal visible" id="project-filters">
-                <div class="flex items-center gap-1 text-brand-dim mr-2">
-                    <i class="fas fa-filter text-xs"></i>
-                    <span class="text-xs font-mono">Filter:</span>
-                </div>
-                <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border font-mono bg-brand-text border-brand-text text-brand-bg transition-all duration-200" data-filter="all">All</button>
-                <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border font-mono bg-transparent border-brand-border text-brand-muted hover:border-[rgba(255,255,255,0.2)] hover:text-brand-text transition-all duration-200" data-filter="Healthcare">Healthcare AI</button>
-                <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border font-mono bg-transparent border-brand-border text-brand-muted hover:border-[rgba(255,255,255,0.2)] hover:text-brand-text transition-all duration-200" data-filter="LangGraph">LangGraph</button>
-                <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border font-mono bg-transparent border-brand-border text-brand-muted hover:border-[rgba(255,255,255,0.2)] hover:text-brand-text transition-all duration-200" data-filter="FastAPI">FastAPI</button>
-                <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border font-mono bg-transparent border-brand-border text-brand-muted hover:border-[rgba(255,255,255,0.2)] hover:text-brand-text transition-all duration-200" data-filter="Weaviate">Weaviate</button>
-                <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border font-mono bg-transparent border-brand-border text-brand-muted hover:border-[rgba(255,255,255,0.2)] hover:text-brand-text transition-all duration-200" data-filter="Vision">Computer Vision</button>
-                <button class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium border font-mono bg-transparent border-brand-border text-brand-muted hover:border-[rgba(255,255,255,0.2)] hover:text-brand-text transition-all duration-200" data-filter="PostgreSQL">PostgreSQL</button>
-            </div>
-
-            <!-- Projects Grid -->
-            <div class="grid md:grid-cols-2 gap-6" id="projects-container">
-
-                <!-- Project 0: AI Clinical Coding & Medication Intelligence Agent -->
-                <div class="card-graphite p-8 group flex flex-col justify-between cursor-default project-card md:col-span-2" data-tags="Healthcare FastAPI">
-                    <div>
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="flex-1 pr-4">
-                                <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
-                                    <h3 class="text-xl font-semibold text-brand-text group-hover:text-brand-primary transition-colors duration-300 flex items-center gap-2">
-                                        AI Clinical Coding &amp; Medication Intelligence Agent
-                                        <i class="fas fa-arrow-right text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>
-                                    </h3>
-                                    <span class="px-2 py-0.5 bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-[10px] uppercase rounded-full font-mono whitespace-nowrap">Live Demo</span>
-                                </div>
-                                <p class="text-sm font-medium text-brand-muted">Personal Project · Healthcare AI · Built with Claude</p>
-                            </div>
-                        </div>
-
-                        <div class="grid lg:grid-cols-2 lg:gap-12">
-<div>
-<p class="text-brand-dim text-sm leading-relaxed mb-6">
-                            A decision-support agent (never autonomous) that reads prescriptions and clinical notes, extracts diagnoses, medications, allergies and vitals, assigns ICD-10-CM codes with verbatim evidence, normalises drugs to RxNorm, runs deterministic medication-safety checks and outputs FHIR R4 for mandatory human review.
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="tech-chip">Python</span>
-                            <span class="tech-chip">FastAPI</span>
-                            <span class="tech-chip">SQLite FTS5</span>
-                            <span class="tech-chip">spaCy</span>
-                            <span class="tech-chip">Presidio</span>
-                            <span class="tech-chip">RapidOCR</span>
-                            <span class="tech-chip">FHIR R4</span>
-                            <span class="tech-chip">ICD-10-CM</span>
-                            <span class="tech-chip">RxNorm</span>
-                            <span class="tech-chip">Docker</span>
-                        </div>
-
-                        </div>
-<div>
-<div class="mb-6">
-                            <p class="text-xs text-brand-dim font-mono uppercase tracking-wider mb-3">Key Results</p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Hybrid ICD-10-CM retrieval (exact + BM25 + fuzzy) over official CDC code sets; the optional LLM may only choose among retrieved candidates and must quote evidence</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Deterministic safety engine for drug interactions (DDInter), allergy cross-reactivity, dose and renal limits, with a required override reason per severe alert</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Negated, historical and family diagnoses never coded as active; missing doses are held for prescriber review; SHA-256 hash-chained audit trail</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="mb-8 px-4 py-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.04)] rounded-xl">
-                            <p class="text-[10px] text-brand-dim font-mono uppercase tracking-wider mb-1">Impact</p>
-                            <p class="text-sm text-brand-muted italic">"Turns free-text prescriptions into evidence-linked, reviewable codes and safety alerts. It abstains rather than guesses, and a human signs off on every output."</p>
-                        </div>
-</div>
-</div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-6 pt-4 border-t border-brand-border mt-auto">
-                        <a href="https://clinical-coding-agent-demo.onrender.com/ui/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-sm text-brand-muted hover:text-brand-primary transition-colors duration-200">
-                            <i class="fas fa-arrow-up-right-from-square text-xs"></i>
-                            <span>Live Demo</span>
+            <!-- Left window: Featured work -->
+            <div class="window hidden xl:block tilt-left">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <div class="glass p-6">
+                    <p class="eyebrow mb-5 pl-1">Featured Work</p>
+                    <div class="space-y-3">
+                        <a href="#project-clinical" class="tile block p-4">
+                            <p class="font-semibold flex items-center gap-2"><i class="fas fa-notes-medical text-sm"></i>AI Clinical Coding Agent</p>
+                            <p class="muted text-sm mt-1 leading-snug">ICD-10-CM coding, RxNorm, med-safety checks, FHIR R4 output</p>
                         </a>
-                        <a href="https://github.com/AhmadIbrahim07/Clinical-Coding-Agent" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-sm text-brand-muted hover:text-brand-primary transition-colors duration-200">
-                            <i class="fab fa-github text-xs"></i>
-                            <span>GitHub</span>
+                        <a href="#project-findify" class="tile block p-4">
+                            <p class="font-semibold flex items-center gap-2"><i class="far fa-circle-dot text-sm"></i>Findify</p>
+                            <p class="muted text-sm mt-1 leading-snug">Multimodal product search · CLIP + Weaviate · &lt;100ms</p>
                         </a>
-                        <button onclick="openChatWithPrompt('Explain the AI Clinical Coding &amp; Medication Intelligence Agent project')" class="flex items-center gap-1.5 text-sm text-brand-muted hover:text-brand-primary transition-colors duration-200">
-                            <i class="fas fa-robot text-xs"></i>
-                            <span>Ask Assistant</span>
-                        </button>
+                        <a href="#project-recruiter" class="tile block p-4">
+                            <p class="font-semibold flex items-center gap-2"><i class="fas fa-microphone-lines text-sm"></i>Virtual AI Recruiter</p>
+                            <p class="muted text-sm mt-1 leading-snug">Voice screening · LangGraph · Deepgram · ElevenLabs</p>
+                        </a>
+                        <a href="#project-sql" class="tile block p-4">
+                            <p class="font-semibold flex items-center gap-2"><i class="fas fa-table-cells text-sm"></i>MCP SQL Analyst</p>
+                            <p class="muted text-sm mt-1 leading-snug">Conversational BI over 2.5M+ rows</p>
+                        </a>
+                        <a href="#projects" class="block text-center text-sm muted hover:text-white pt-1">+1 more · View all projects</a>
                     </div>
                 </div>
-
-                <!-- Project 1: Findify -->
-                <div class="card-graphite p-8 group flex flex-col justify-between cursor-default project-card" data-tags="FastAPI Weaviate Vision">
-                    <div>
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="flex-1 pr-4">
-                                <div class="flex items-center gap-3 mb-2">
-                                    <h3 class="text-xl font-semibold text-brand-text group-hover:text-brand-primary transition-colors duration-300 flex items-center gap-2">
-                                        Findify
-                                        <i class="fas fa-arrow-right text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>
-                                    </h3>
-                                    <span class="px-2 py-0.5 bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-[10px] uppercase rounded-full font-mono">FYP Capstone</span>
-                                </div>
-                                <p class="text-sm font-medium text-brand-muted">Multimodal AI Product Discovery Platform</p>
-                            </div>
-                        </div>
-
-                        <p class="text-brand-dim text-sm leading-relaxed mb-6">
-                            End-to-end multimodal fashion discovery using CLIP ViT-B/32 embeddings and Weaviate vector database. Enables zero-shot visual similarity and natural language search across complex catalogs.
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="tech-chip">FastAPI</span>
-                            <span class="tech-chip">CLIP ViT-B/32</span>
-                            <span class="tech-chip">BLIP-2</span>
-                            <span class="tech-chip">Weaviate</span>
-                            <span class="tech-chip">Flutter</span>
-                            <span class="tech-chip">Docker</span>
-                        </div>
-
-                        <div class="mb-6">
-                            <p class="text-xs text-brand-dim font-mono uppercase tracking-wider mb-3">Key Results</p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Sub-100ms vector retrieval across thousands of catalog items</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Cross-modal matching bridging visual features and text descriptions</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Docker containerized deployment with Redis caching layer</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="mb-8 px-4 py-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.04)] rounded-xl">
-                            <p class="text-[10px] text-brand-dim font-mono uppercase tracking-wider mb-1">Impact</p>
-                            <p class="text-sm text-brand-muted italic">"Enables product discovery by photo or natural-language description across product listings with instant similarity ranking."</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-6 pt-4 border-t border-brand-border mt-auto">
-                        <button onclick="openChatWithPrompt('Explain technical architecture of Findify project')" class="flex items-center gap-1.5 text-sm text-brand-muted hover:text-brand-primary transition-colors duration-200">
-                            <i class="fas fa-robot text-xs"></i>
-                            <span>Ask Assistant</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Project 2: Virtual AI Recruiter -->
-                <div class="card-graphite p-8 group flex flex-col justify-between cursor-default project-card" data-tags="LangGraph FastAPI">
-                    <div>
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="flex-1 pr-4">
-                                <div class="flex items-center gap-3 mb-2">
-                                    <h3 class="text-xl font-semibold text-brand-text group-hover:text-brand-primary transition-colors duration-300 flex items-center gap-2">
-                                        Virtual AI Recruiter
-                                        <i class="fas fa-arrow-right text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>
-                                    </h3>
-                                    <span class="px-2 py-0.5 bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-[10px] uppercase rounded-full font-mono">Nexariza</span>
-                                </div>
-                                <p class="text-sm font-medium text-brand-muted">Autonomous Voice Candidate Screening System</p>
-                            </div>
-                        </div>
-
-                        <p class="text-brand-dim text-sm leading-relaxed mb-6">
-                            An autonomous voice-driven recruiter combining LangGraph agents, Deepgram streaming transcription, and ElevenLabs voice generation for real-time interactive technical interviews.
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="tech-chip">LangGraph</span>
-                            <span class="tech-chip">Deepgram</span>
-                            <span class="tech-chip">ElevenLabs</span>
-                            <span class="tech-chip">FastAPI</span>
-                            <span class="tech-chip">WebSockets</span>
-                        </div>
-
-                        <div class="mb-6">
-                            <p class="text-xs text-brand-dim font-mono uppercase tracking-wider mb-3">Key Results</p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Stateful interview graph managing dynamic branching questions</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Real-time voice synthesis and speech-to-text with low latency</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Automated candidate evaluation and structured summary reporting</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="mb-8 px-4 py-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.04)] rounded-xl">
-                            <p class="text-[10px] text-brand-dim font-mono uppercase tracking-wider mb-1">Impact</p>
-                            <p class="text-sm text-brand-muted italic">"Reduces initial candidate screening turnaround from days to minutes while generating objective rubric-based evaluations."</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-6 pt-4 border-t border-brand-border mt-auto">
-                        <button onclick="openChatWithPrompt('Tell me about Ahmad\'s Virtual AI Recruiter system built at Nexariza')" class="flex items-center gap-1.5 text-sm text-brand-muted hover:text-brand-primary transition-colors duration-200">
-                            <i class="fas fa-robot text-xs"></i>
-                            <span>Ask Assistant</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Project 3: MCP SQL Analyst -->
-                <div class="card-graphite p-8 group flex flex-col justify-between cursor-default project-card" data-tags="PostgreSQL">
-                    <div>
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="flex-1 pr-4">
-                                <div class="flex items-center gap-3 mb-2">
-                                    <h3 class="text-xl font-semibold text-brand-text group-hover:text-brand-primary transition-colors duration-300 flex items-center gap-2">
-                                        MCP-Based SQL Analyst
-                                        <i class="fas fa-arrow-right text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>
-                                    </h3>
-                                    <span class="px-2 py-0.5 bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-[10px] uppercase rounded-full font-mono">MCP Server</span>
-                                </div>
-                                <p class="text-sm font-medium text-brand-muted">Conversational BI Assistant on 2.5M+ Rows</p>
-                            </div>
-                        </div>
-
-                        <p class="text-brand-dim text-sm leading-relaxed mb-6">
-                            A conversational SQL analyst built on Model Context Protocol (FastMCP) allowing natural language querying over a 9-table PostgreSQL retail star schema with 2.5M+ records.
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="tech-chip">FastMCP</span>
-                            <span class="tech-chip">PostgreSQL</span>
-                            <span class="tech-chip">Streamlit</span>
-                            <span class="tech-chip">Python</span>
-                            <span class="tech-chip">SQL</span>
-                        </div>
-
-                        <div class="mb-6">
-                            <p class="text-xs text-brand-dim font-mono uppercase tracking-wider mb-3">Key Results</p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Handles multi-table analytical aggregations with automatic schema context</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Read-only validation layer preventing injection or destructive commands</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Streamlit dashboard with interactive visualization and test query suite</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="mb-8 px-4 py-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.04)] rounded-xl">
-                            <p class="text-[10px] text-brand-dim font-mono uppercase tracking-wider mb-1">Impact</p>
-                            <p class="text-sm text-brand-muted italic">"Enables non-technical stakeholders to query complex enterprise data directly without writing manual SQL joins."</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-6 pt-4 border-t border-brand-border mt-auto">
-                        <button onclick="openChatWithPrompt('Explain the MCP-Based SQL Data Analyst project')" class="flex items-center gap-1.5 text-sm text-brand-muted hover:text-brand-primary transition-colors duration-200">
-                            <i class="fas fa-robot text-xs"></i>
-                            <span>Ask Assistant</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Project 4: Multi-Agent Shopping Advisor -->
-                <div class="card-graphite p-8 group flex flex-col justify-between cursor-default project-card" data-tags="LangGraph">
-                    <div>
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="flex-1 pr-4">
-                                <div class="flex items-center gap-3 mb-2">
-                                    <h3 class="text-xl font-semibold text-brand-text group-hover:text-brand-primary transition-colors duration-300 flex items-center gap-2">
-                                        Multi-Agent Shopping Advisor
-                                        <i class="fas fa-arrow-right text-sm opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>
-                                    </h3>
-                                    <span class="px-2 py-0.5 bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-[10px] uppercase rounded-full font-mono">Multi-Agent</span>
-                                </div>
-                                <p class="text-sm font-medium text-brand-muted">LangGraph-Based Product Intelligence</p>
-                            </div>
-                        </div>
-
-                        <p class="text-brand-dim text-sm leading-relaxed mb-6">
-                            A coordinated multi-agent system built with LangGraph using MongoDB and FAISS for vector semantic search, orchestrated by Groq LLaMA for personalized recommendations.
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="tech-chip">LangGraph</span>
-                            <span class="tech-chip">FAISS</span>
-                            <span class="tech-chip">MongoDB</span>
-                            <span class="tech-chip">Groq LLaMA</span>
-                            <span class="tech-chip">Streamlit</span>
-                        </div>
-
-                        <div class="mb-6">
-                            <p class="text-xs text-brand-dim font-mono uppercase tracking-wider mb-3">Key Results</p>
-                            <ul class="space-y-2">
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Intent extraction node routing to specialist product recommender agents</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>High-speed semantic search using FAISS vector indexing</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0 group-hover:bg-brand-primary/50 transition-colors"></div>
-                                    <span>Deterministic fallback filters preventing hallucinated price points</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="mb-8 px-4 py-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.04)] rounded-xl">
-                            <p class="text-[10px] text-brand-dim font-mono uppercase tracking-wider mb-1">Impact</p>
-                            <p class="text-sm text-brand-muted italic">"Combines deterministic catalog constraints with generative reasoning for grounded, hallucination-free advice."</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-6 pt-4 border-t border-brand-border mt-auto">
-                        <button onclick="openChatWithPrompt('How does the Multi-Agent Shopping Advisor pipeline work?')" class="flex items-center gap-1.5 text-sm text-brand-muted hover:text-brand-primary transition-colors duration-200">
-                            <i class="fas fa-robot text-xs"></i>
-                            <span>Ask Assistant</span>
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills & Technologies Section -->
-    <section id="skills" class="py-28 px-6 relative bg-transparent z-10">
-        <div class="w-full max-w-[1500px] mx-auto px-6 md:px-12 relative z-10">
-            
-            <div class="mb-16 reveal visible">
-                <div class="flex items-center gap-4 mb-4">
-                    <p class="text-brand-primary font-mono text-sm uppercase tracking-widest">// tech stack</p>
-                    <div class="h-px bg-brand-border flex-grow max-w-[200px]"></div>
-                </div>
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <h2 class="text-4xl md:text-5xl font-bold text-brand-text">Skills &amp; Technologies</h2>
-                    <p class="text-brand-muted max-w-sm text-sm">Full-stack AI/ML capability — from data preprocessing to production deployment.</p>
-                </div>
+                <div class="grabber"></div>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Box 1: Languages -->
-                <div class="card-graphite p-6">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="p-2.5 rounded-lg bg-[rgba(255,255,255,0.03)] border border-brand-border text-brand-primary">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-brand-text text-sm">Languages</h3>
-                            <p class="text-xs text-brand-dim">Core programming languages</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="tech-chip">Python</span>
-                        <span class="tech-chip">SQL</span>
-                        <span class="tech-chip">C++</span>
-                        <span class="tech-chip">JavaScript</span>
-                        <span class="tech-chip">TypeScript</span>
-                        <span class="tech-chip">Dart</span>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-brand-border">
-                        <p class="text-xs font-mono text-brand-dim"><span class="text-brand-primary">6</span> technologies</p>
-                    </div>
+            <!-- Tab-bar ornament -->
+            <nav class="hidden xl:flex justify-center" aria-label="Sections">
+                <div class="glass ornament">
+                    <a href="#home" class="is-current" title="Home" aria-label="Home"><i class="fas fa-house"></i></a>
+                    <a href="#projects" title="Projects" aria-label="Projects"><i class="fas fa-table-columns"></i></a>
+                    <a href="#skills" title="Skills" aria-label="Skills"><i class="fas fa-wand-magic-sparkles"></i></a>
+                    <a href="#experience" title="Experience" aria-label="Experience"><i class="fas fa-bars-staggered"></i></a>
+                    <a href="#about" title="About: education &amp; certifications" aria-label="About"><i class="fas fa-graduation-cap"></i></a>
+                    <a href="#contact" title="Contact" aria-label="Contact"><i class="fas fa-envelope"></i></a>
                 </div>
+            </nav>
 
-                <!-- Box 2: Agentic & ML Frameworks -->
-                <div class="card-graphite p-6">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="p-2.5 rounded-lg bg-[rgba(255,255,255,0.03)] border border-brand-border text-brand-primary">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-brand-text text-sm">Agentic &amp; ML Stack</h3>
-                            <p class="text-xs text-brand-dim">Autonomous agents &amp; models</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="tech-chip">LangGraph</span>
-                        <span class="tech-chip">LangChain</span>
-                        <span class="tech-chip">FastMCP</span>
-                        <span class="tech-chip">RAG Pipelines</span>
-                        <span class="tech-chip">PyTorch</span>
-                        <span class="tech-chip">TensorFlow</span>
-                        <span class="tech-chip">Scikit-learn</span>
-                        <span class="tech-chip">Gemini 2.5 API</span>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-brand-border">
-                        <p class="text-xs font-mono text-brand-dim"><span class="text-brand-primary">8</span> technologies</p>
-                    </div>
-                </div>
+            <!-- Center window: intro -->
+            <div class="window">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <div class="glass p-7 md:p-12 xl:p-10 2xl:p-12 relative">
+                    <div class="hidden md:block absolute md:top-10 md:right-10" aria-hidden="true"><div class="orb w-20 h-20 2xl:w-24 2xl:h-24 text-2xl 2xl:text-3xl">AI</div></div>
 
-                <!-- Box 3: Computer Vision & Multimodal -->
-                <div class="card-graphite p-6">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="p-2.5 rounded-lg bg-[rgba(255,255,255,0.03)] border border-brand-border text-brand-primary">
-                            <i class="fas fa-eye"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-brand-text text-sm">Vision &amp; Multimodal</h3>
-                            <p class="text-xs text-brand-dim">Image &amp; voice architectures</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="tech-chip">CLIP</span>
-                        <span class="tech-chip">BLIP-2</span>
-                        <span class="tech-chip">YOLOv8</span>
-                        <span class="tech-chip">OpenCV</span>
-                        <span class="tech-chip">Deepgram (STT)</span>
-                        <span class="tech-chip">ElevenLabs (TTS)</span>
-                        <span class="tech-chip">TensorRT</span>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-brand-border">
-                        <p class="text-xs font-mono text-brand-dim"><span class="text-brand-primary">7</span> technologies</p>
-                    </div>
-                </div>
+                    <span class="status-pill"><span class="status-dot"></span>Available for Opportunities</span>
 
-                <!-- Box 4: Backend & DB -->
-                <div class="card-graphite p-6">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="p-2.5 rounded-lg bg-[rgba(255,255,255,0.03)] border border-brand-border text-brand-primary">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-brand-text text-sm">Backend &amp; DB</h3>
-                            <p class="text-xs text-brand-dim">APIs, data &amp; deployment</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="tech-chip">FastAPI</span>
-                        <span class="tech-chip">PostgreSQL</span>
-                        <span class="tech-chip">Weaviate</span>
-                        <span class="tech-chip">MongoDB Atlas</span>
-                        <span class="tech-chip">FAISS</span>
-                        <span class="tech-chip">Redis</span>
-                        <span class="tech-chip">Docker</span>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-brand-border">
-                        <p class="text-xs font-mono text-brand-dim"><span class="text-brand-primary">7</span> technologies</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <h1 class="text-5xl md:text-7xl xl:text-6xl 2xl:text-7xl font-bold tracking-tight mt-7 mb-3 md:pr-28">Ahmad Ibrahim</h1>
+                    <p class="text-xl md:text-3xl xl:text-2xl 2xl:text-3xl muted font-medium mb-6">AI &amp; ML Engineer · Lahore, Pakistan</p>
 
-    <!-- Professional Experience Timeline Section -->
-    <section id="experience" class="py-28 px-6 relative bg-transparent z-10">
-        <div class="w-full max-w-[1500px] mx-auto px-6 md:px-12 relative z-10">
-            
-            <div class="mb-16 reveal visible">
-                <div class="flex items-center gap-4 mb-4">
-                    <p class="text-brand-primary font-mono text-sm uppercase tracking-widest">// background</p>
-                    <div class="h-px bg-brand-border flex-grow max-w-[200px]"></div>
-                </div>
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <h2 class="text-4xl md:text-5xl font-bold text-brand-text">Work Experience</h2>
-                    <p class="text-brand-muted max-w-sm text-sm">Proven commercial track record designing, optimizing, and deploying AI systems.</p>
-                </div>
-            </div>
-
-            <!-- Timeline Structure -->
-            <div class="relative mb-16">
-                <!-- Center vertical line -->
-                <div class="absolute left-6 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-px bg-brand-border"></div>
-
-                <!-- Role 1: Nexariza -->
-                <div class="relative flex flex-col md:flex-row md:items-start gap-6 mb-12">
-                    <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-brand-primary border-4 border-brand-bg z-10 mt-1"></div>
-                    <div class="hidden md:block w-1/2 pr-12 text-right pt-1">
-                        <span class="text-brand-primary font-mono text-sm font-semibold">Jan 2025 — Present</span>
-                        <p class="text-xs font-mono text-brand-dim">Lahore, Pakistan</p>
-                    </div>
-                    <div class="ml-12 md:ml-0 md:w-1/2 md:pl-12">
-                        <div class="card-graphite p-6">
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="p-2.5 bg-[rgba(255,255,255,0.03)] border border-brand-border rounded-lg text-brand-primary">
-                                    <i class="fas fa-briefcase"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-brand-text text-lg">AI/ML Engineer</h3>
-                                    <p class="text-brand-primary text-sm font-medium">Nexariza AI • Full-time</p>
-                                    <p class="text-brand-dim text-xs font-mono md:hidden mt-1">Jan 2025 — Present • Lahore</p>
-                                </div>
-                            </div>
-                            <p class="text-brand-dim text-sm leading-relaxed mb-4">
-                                Leading end-to-end development of production AI applications, including stateful multi-agent systems (LangGraph), voice-driven candidate screening workflows (Deepgram & ElevenLabs), and multimodal vector search.
-                            </p>
-                            <ul class="space-y-2 mb-4">
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0"></div>
-                                    <span>Built production-grade multi-agent architectures and RAG pipelines</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0"></div>
-                                    <span>Engineered voice AI workflows integrating Deepgram STT and ElevenLabs TTS</span>
-                                </li>
-                            </ul>
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="tech-chip text-[11px]">LangGraph</span>
-                                <span class="tech-chip text-[11px]">FastAPI</span>
-                                <span class="tech-chip text-[11px]">Weaviate</span>
-                                <span class="tech-chip text-[11px]">Voice AI</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Role 2: Arch Technology Solutions -->
-                <div class="relative flex flex-col md:flex-row md:items-start gap-6 mb-12">
-                    <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-brand-text border-4 border-brand-bg z-10 mt-1"></div>
-                    <div class="ml-12 md:ml-0 md:w-1/2 md:pr-12 md:text-right">
-                        <div class="card-graphite p-6 text-left">
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="p-2.5 bg-[rgba(255,255,255,0.03)] border border-brand-border rounded-lg text-brand-text">
-                                    <i class="fas fa-camera"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-brand-text text-lg">Computer Vision Engineer</h3>
-                                    <p class="text-brand-muted text-sm">Arch Technology Solutions</p>
-                                    <p class="text-brand-dim text-xs font-mono mt-1">Aug 2025 — Oct 2025 • Islamabad</p>
-                                </div>
-                            </div>
-                            <p class="text-brand-dim text-sm leading-relaxed mb-4">
-                                Developed and optimized real-time computer vision algorithms using Python, OpenCV, and YOLOv8 for automated object recognition and visual inspection tasks.
-                            </p>
-                            <ul class="space-y-2 mb-4">
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0"></div>
-                                    <span>Applied advanced data augmentation to boost dataset diversity and prevent overfit</span>
-                                </li>
-                                <li class="flex items-start gap-2 text-sm text-brand-muted">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-brand-border mt-1.5 flex-shrink-0"></div>
-                                    <span>Streamlined inference pipeline latency for edge and CPU deployment</span>
-                                </li>
-                            </ul>
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="tech-chip text-[11px]">YOLOv8</span>
-                                <span class="tech-chip text-[11px]">OpenCV</span>
-                                <span class="tech-chip text-[11px]">Python</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="hidden md:block w-1/2 pl-12 pt-1">
-                        <span class="text-brand-muted font-mono text-sm">Aug 2025 — Oct 2025</span>
-                        <p class="text-xs font-mono text-brand-dim">Islamabad, Pakistan</p>
-                    </div>
-                </div>
-
-                <!-- Role 3: Elevvo Pathways -->
-                <div class="relative flex flex-col md:flex-row md:items-start gap-6">
-                    <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-brand-border border-4 border-brand-bg z-10 mt-1"></div>
-                    <div class="hidden md:block w-1/2 pr-12 text-right pt-1">
-                        <span class="text-brand-muted font-mono text-sm">Aug 2025 — Nov 2025</span>
-                        <p class="text-xs font-mono text-brand-dim">Cairo, Egypt (Remote)</p>
-                    </div>
-                    <div class="ml-12 md:ml-0 md:w-1/2 md:pl-12">
-                        <div class="card-graphite p-6">
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="p-2.5 bg-[rgba(255,255,255,0.03)] border border-brand-border rounded-lg text-brand-text">
-                                    <i class="fas fa-laptop-code"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-brand-text text-lg">Machine Learning Intern</h3>
-                                    <p class="text-brand-muted text-sm">Elevvo Pathways • Remote</p>
-                                    <p class="text-brand-dim text-xs font-mono md:hidden mt-1">Aug 2025 — Nov 2025</p>
-                                </div>
-                            </div>
-                            <p class="text-brand-dim text-sm leading-relaxed mb-4">
-                                Built predictive machine learning models to analyze and forecast data patterns using TensorFlow and Scikit-learn, executing full EDA, feature selection, and evaluation pipelines.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="tech-chip text-[11px]">TensorFlow</span>
-                                <span class="tech-chip text-[11px]">Scikit-learn</span>
-                                <span class="tech-chip text-[11px]">Pandas</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Education & Certifications Section -->
-    <section id="about" class="py-28 px-6 relative bg-transparent z-10">
-        <div class="w-full max-w-[1500px] mx-auto px-6 md:px-12 relative z-10">
-            
-            <div class="mb-16 reveal visible">
-                <div class="flex items-center gap-4 mb-4">
-                    <p class="text-brand-primary font-mono text-sm uppercase tracking-widest">// credentials</p>
-                    <div class="h-px bg-brand-border flex-grow max-w-[200px]"></div>
-                </div>
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <h2 class="text-4xl md:text-5xl font-bold text-brand-text">Education &amp; Certifications</h2>
-                    <p class="text-brand-muted max-w-sm text-sm">Rigorous academic foundation in Artificial Intelligence coupled with accredited industry credentials.</p>
-                </div>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6 mb-16">
-                <!-- Education Card -->
-                <div class="card-graphite p-8">
-                    <div class="flex items-center gap-4 mb-5">
-                        <div class="p-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-brand-border text-brand-primary text-xl">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-brand-text text-xl">B.S. Artificial Intelligence</h3>
-                            <p class="text-brand-muted text-sm">University of Central Punjab (UCP) • Lahore</p>
-                            <p class="text-brand-dim text-xs font-mono mt-0.5">Graduation: 06/2026</p>
-                        </div>
-                    </div>
-                    <p class="text-brand-dim text-sm leading-relaxed mb-4">
-                        <span class="text-brand-muted font-medium">Core Curriculum:</span> Machine Learning, Deep Neural Networks, Computer Vision, Multi-Agent Systems, NLP, Data Structures & Algorithms, Statistics.
+                    <p class="muted text-base md:text-lg xl:text-base 2xl:text-lg leading-relaxed mb-3 max-w-3xl">
+                        Building production-grade AI systems that solve real-world problems. Experienced in autonomous multi-agent architectures (<strong class="text-white font-semibold">LangGraph</strong>), multimodal product search (<strong class="text-white font-semibold">CLIP &amp; BLIP-2</strong>), RAG systems, and scalable ML pipelines.
                     </p>
-                    <div class="flex items-center gap-2 text-xs font-mono text-brand-primary">
-                        <i class="fas fa-circle-check"></i>
-                        <span>Capstone Project: Findify (Multimodal Product Discovery Platform)</span>
-                    </div>
-                </div>
+                    <p class="text-white text-lg font-medium mb-8">"My work is my proof."</p>
 
-                <!-- Certifications Card -->
-                <div class="card-graphite p-8">
-                    <div class="flex items-center gap-4 mb-5">
-                        <div class="p-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-brand-border text-brand-primary text-xl">
-                            <i class="fas fa-certificate"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-brand-text text-xl">Certifications</h3>
-                            <p class="text-brand-muted text-sm">Anthropic · DeepLearning.AI &amp; Stanford Online</p>
-                            <p class="text-brand-dim text-xs font-mono mt-0.5">4 credentials · 2025–2026</p>
-                        </div>
+                    <div class="flex flex-wrap gap-3 mb-9 xl:mb-7 2xl:mb-9">
+                        <a href="#projects" class="btn btn-light">View My Work</a>
+                        <a href="Ahmad_Ibrahim_Resume.pdf" download="Ahmad_Ibrahim_Resume.pdf" class="btn btn-glass">Download CV</a>
+                        <button onclick="openChatWithPrompt('Tell me about Ahmad\'s core AI skills and projects')" class="btn btn-glass">✦ Ask AI</button>
                     </div>
-                    <ul class="space-y-4 text-sm text-brand-dim">
-                        <li class="flex items-start gap-2">
-                            <i class="fas fa-check text-brand-primary mt-1 text-xs"></i>
-                            <span><strong class="text-brand-text">Model Context Protocol: Advanced Topics</strong><br>Anthropic · Issued 06/2026 · <span class="font-mono text-xs">ID xxvrbwk85atm</span></span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i class="fas fa-check text-brand-primary mt-1 text-xs"></i>
-                            <span><strong class="text-brand-text">AI Fluency Framework &amp; Foundations</strong><br>Anthropic · Issued 06/2026 · <span class="font-mono text-xs">ID dy4zeu6zkrkf</span></span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i class="fas fa-check text-brand-primary mt-1 text-xs"></i>
-                            <span><strong class="text-brand-text">Claude 101</strong><br>Anthropic · Issued 06/2026 · <span class="font-mono text-xs">ID i7hh87gn6ckh</span></span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i class="fas fa-check text-brand-primary mt-1 text-xs"></i>
-                            <span><strong class="text-brand-text">Supervised Machine Learning: Regression and Classification</strong><br>DeepLearning.AI &amp; Stanford Online · Issued 07/2025 · <span class="font-mono text-xs">ID P4RYZKX7Z081</span><br>First course of Andrew Ng's Machine Learning Specialization: linear and logistic regression.</span>
-                        </li>
-                    </ul>
+
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <a href="#experience" class="well p-5 xl:p-4 2xl:p-5 block hover:bg-black/30 transition">
+                            <p class="text-2xl xl:text-xl 2xl:text-2xl font-bold whitespace-nowrap">Nexariza AI</p>
+                            <p class="muted text-sm mt-1">AI/ML Engineer · 2025–Now</p>
+                        </a>
+                        <a href="#about" class="well p-5 xl:p-4 2xl:p-5 block hover:bg-black/30 transition">
+                            <p class="text-2xl xl:text-xl 2xl:text-2xl font-bold whitespace-nowrap">B.S. AI</p>
+                            <p class="muted text-sm mt-1">UCP · 2026</p>
+                        </a>
+                        <a href="#about" class="well p-5 xl:p-4 2xl:p-5 block hover:bg-black/30 transition">
+                            <p class="text-2xl xl:text-xl 2xl:text-2xl font-bold whitespace-nowrap">4 Certifications</p>
+                            <p class="muted text-sm mt-1">Anthropic · DeepLearning.AI</p>
+                        </a>
+                    </div>
                 </div>
+                <div class="grabber"></div>
             </div>
 
-            <!-- Resume Download Box -->
-            <div class="text-center">
-                <div class="inline-block card-graphite p-8 max-w-xl border border-brand-border w-full">
-                    <p class="text-brand-text mb-2 text-lg font-semibold">Want the complete picture?</p>
-                    <p class="text-brand-muted text-sm mb-6">Download my verified resume for complete details on projects, work experience, and technical achievements.</p>
-                    <a href="Ahmad_Ibrahim_Resume.pdf" download="Ahmad_Ibrahim_Resume.pdf" class="btn-primary inline-flex items-center gap-2">
-                        <i class="fas fa-download"></i>
-                        <span>Download Resume (PDF)</span>
+            <!-- Right window: Skills -->
+            <div class="window hidden xl:block tilt-right">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <div class="glass p-6">
+                    <p class="eyebrow mb-5 pl-1">Skills</p>
+                    <p class="muted text-sm mb-2 pl-1">Agentic &amp; ML</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">FastMCP</span><span class="chip">RAG</span><span class="chip">PyTorch</span>
+                    </div>
+                    <p class="muted text-sm mb-2 pl-1">Vision &amp; Multimodal</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="chip">CLIP</span><span class="chip">BLIP-2</span><span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">TensorRT</span>
+                    </div>
+                    <p class="muted text-sm mb-2 pl-1">Backend &amp; Data</p>
+                    <div class="flex flex-wrap gap-2 mb-2">
+                        <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Weaviate</span><span class="chip">Redis</span><span class="chip">Docker</span>
+                    </div>
+                    <a href="#skills" class="block text-center text-sm muted hover:text-white pt-4">View full stack</a>
+                </div>
+                <div class="grabber"></div>
+            </div>
+        </div>
+
+        <!-- Ask bar -->
+        <form id="ask-bar" class="glass ask-bar w-full max-w-[640px] mx-auto mt-8 xl:mt-10" autocomplete="off">
+            <span class="orb w-9 h-9 text-[11px] flex-shrink-0" aria-hidden="true">✦</span>
+            <input id="ask-input" type="text" maxlength="500" aria-label="Ask the assistant about Ahmad's work" placeholder="“Tell me about the LangGraph projects”">
+            <button type="submit" class="ask-send" aria-label="Ask"><i class="fas fa-arrow-up"></i></button>
+        </form>
+    </section>
+
+    <!-- ===================== Featured Projects ===================== -->
+    <section id="projects" class="py-20 px-4 md:px-8 scroll-mt-24">
+        <div class="window max-w-[1400px] mx-auto">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="glass p-6 md:p-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <p class="eyebrow mb-3">Featured Work</p>
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Featured Projects</h2>
+                    </div>
+                    <p class="muted max-w-sm text-sm">Production systems built from concept to scale. Each project demonstrates real-world problem-solving with measurable impact.</p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap items-center gap-2 mb-10" id="project-filters">
+                    <span class="dim text-xs mr-2"><i class="fas fa-filter mr-1"></i>Filter</span>
+                    <button class="filter-btn is-active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="Healthcare">Healthcare AI</button>
+                    <button class="filter-btn" data-filter="LangGraph">LangGraph</button>
+                    <button class="filter-btn" data-filter="FastAPI">FastAPI</button>
+                    <button class="filter-btn" data-filter="Weaviate">Weaviate</button>
+                    <button class="filter-btn" data-filter="Vision">Computer Vision</button>
+                    <button class="filter-btn" data-filter="PostgreSQL">PostgreSQL</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid md:grid-cols-2 gap-5" id="projects-container">
+
+                    <!-- Project 0: AI Clinical Coding & Medication Intelligence Agent -->
+                    <article id="project-clinical" class="tile p-7 md:p-8 flex flex-col project-card md:col-span-2 scroll-mt-28" data-tags="Healthcare FastAPI">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
+                            <h3 class="text-xl md:text-2xl font-semibold">AI Clinical Coding &amp; Medication Intelligence Agent</h3>
+                            <span class="chip chip-sm" style="background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.35);"><span class="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle" style="background: var(--live)"></span>Live Demo</span>
+                        </div>
+                        <p class="muted text-sm font-medium mb-5">Personal Project · Healthcare AI · Built with Claude</p>
+                        <div class="grid lg:grid-cols-2 lg:gap-12">
+                            <div>
+                                <p class="muted text-sm leading-relaxed mb-6">
+                                    A decision-support agent (never autonomous) that reads prescriptions and clinical notes, extracts diagnoses, medications, allergies and vitals, assigns ICD-10-CM codes with verbatim evidence, normalises drugs to RxNorm, runs deterministic medication-safety checks and outputs FHIR R4 for mandatory human review.
+                                </p>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                                    <span class="chip chip-sm">Python</span><span class="chip chip-sm">FastAPI</span><span class="chip chip-sm">SQLite FTS5</span><span class="chip chip-sm">spaCy</span><span class="chip chip-sm">Presidio</span><span class="chip chip-sm">RapidOCR</span><span class="chip chip-sm">FHIR R4</span><span class="chip chip-sm">ICD-10-CM</span><span class="chip chip-sm">RxNorm</span><span class="chip chip-sm">Docker</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="eyebrow !text-[11px] mb-3">Key Results</p>
+                                <ul class="space-y-2 mb-6 text-sm muted">
+                                    <li class="flex gap-2.5"><span class="bullet"></span><span>Hybrid ICD-10-CM retrieval (exact + BM25 + fuzzy) over official CDC code sets; the optional LLM may only choose among retrieved candidates and must quote evidence</span></li>
+                                    <li class="flex gap-2.5"><span class="bullet"></span><span>Deterministic safety engine for drug interactions (DDInter), allergy cross-reactivity, dose and renal limits, with a required override reason per severe alert</span></li>
+                                    <li class="flex gap-2.5"><span class="bullet"></span><span>Negated, historical and family diagnoses never coded as active; missing doses are held for prescriber review; SHA-256 hash-chained audit trail</span></li>
+                                </ul>
+                                <div class="well px-4 py-3 mb-6">
+                                    <p class="eyebrow !text-[10px] mb-1">Impact</p>
+                                    <p class="text-sm muted italic">"Turns free-text prescriptions into evidence-linked, reviewable codes and safety alerts. It abstains rather than guesses, and a human signs off on every output."</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-6 pt-4 border-t border-white/10 mt-auto">
+                            <a href="https://clinical-coding-agent-demo.onrender.com/ui/" target="_blank" rel="noopener noreferrer" class="card-link"><i class="fas fa-arrow-up-right-from-square text-xs"></i>Live Demo</a>
+                            <a href="https://github.com/AhmadIbrahim07/Clinical-Coding-Agent" target="_blank" rel="noopener noreferrer" class="card-link"><i class="fab fa-github text-xs"></i>GitHub</a>
+                            <button onclick="openChatWithPrompt('Explain the AI Clinical Coding &amp; Medication Intelligence Agent project')" class="card-link"><span>✦</span>Ask Assistant</button>
+                        </div>
+                    </article>
+
+                    <!-- Project 1: Findify -->
+                    <article id="project-findify" class="tile p-7 md:p-8 flex flex-col project-card scroll-mt-28" data-tags="FastAPI Weaviate Vision">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
+                            <h3 class="text-xl font-semibold">Findify</h3>
+                            <span class="chip chip-sm">FYP Capstone</span>
+                        </div>
+                        <p class="muted text-sm font-medium mb-5">Multimodal AI Product Discovery Platform</p>
+                        <p class="muted text-sm leading-relaxed mb-6">End-to-end multimodal fashion discovery using CLIP ViT-B/32 embeddings and Weaviate vector database. Enables zero-shot visual similarity and natural language search across complex catalogs.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="chip chip-sm">FastAPI</span><span class="chip chip-sm">CLIP ViT-B/32</span><span class="chip chip-sm">BLIP-2</span><span class="chip chip-sm">Weaviate</span><span class="chip chip-sm">Flutter</span><span class="chip chip-sm">Docker</span>
+                        </div>
+                        <p class="eyebrow !text-[11px] mb-3">Key Results</p>
+                        <ul class="space-y-2 mb-6 text-sm muted">
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Sub-100ms vector retrieval across thousands of catalog items</span></li>
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Cross-modal matching bridging visual features and text descriptions</span></li>
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Docker containerized deployment with Redis caching layer</span></li>
+                        </ul>
+                        <div class="well px-4 py-3 mb-6">
+                            <p class="eyebrow !text-[10px] mb-1">Impact</p>
+                            <p class="text-sm muted italic">"Enables product discovery by photo or natural-language description across product listings with instant similarity ranking."</p>
+                        </div>
+                        <div class="flex items-center gap-6 pt-4 border-t border-white/10 mt-auto">
+                            <button onclick="openChatWithPrompt('Explain technical architecture of Findify project')" class="card-link"><span>✦</span>Ask Assistant</button>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Virtual AI Recruiter -->
+                    <article id="project-recruiter" class="tile p-7 md:p-8 flex flex-col project-card scroll-mt-28" data-tags="LangGraph FastAPI">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
+                            <h3 class="text-xl font-semibold">Virtual AI Recruiter</h3>
+                            <span class="chip chip-sm">Nexariza</span>
+                        </div>
+                        <p class="muted text-sm font-medium mb-5">Autonomous Voice Candidate Screening System</p>
+                        <p class="muted text-sm leading-relaxed mb-6">An autonomous voice-driven recruiter combining LangGraph agents, Deepgram streaming transcription, and ElevenLabs voice generation for real-time interactive technical interviews.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="chip chip-sm">LangGraph</span><span class="chip chip-sm">Deepgram</span><span class="chip chip-sm">ElevenLabs</span><span class="chip chip-sm">FastAPI</span><span class="chip chip-sm">WebSockets</span>
+                        </div>
+                        <p class="eyebrow !text-[11px] mb-3">Key Results</p>
+                        <ul class="space-y-2 mb-6 text-sm muted">
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Stateful interview graph managing dynamic branching questions</span></li>
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Real-time voice synthesis and speech-to-text with low latency</span></li>
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Automated candidate evaluation and structured summary reporting</span></li>
+                        </ul>
+                        <div class="well px-4 py-3 mb-6">
+                            <p class="eyebrow !text-[10px] mb-1">Impact</p>
+                            <p class="text-sm muted italic">"Reduces initial candidate screening turnaround from days to minutes while generating objective rubric-based evaluations."</p>
+                        </div>
+                        <div class="flex items-center gap-6 pt-4 border-t border-white/10 mt-auto">
+                            <button onclick="openChatWithPrompt('Tell me about Ahmad\'s Virtual AI Recruiter system built at Nexariza')" class="card-link"><span>✦</span>Ask Assistant</button>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: MCP SQL Analyst -->
+                    <article id="project-sql" class="tile p-7 md:p-8 flex flex-col project-card scroll-mt-28" data-tags="PostgreSQL">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
+                            <h3 class="text-xl font-semibold">MCP-Based SQL Analyst</h3>
+                            <span class="chip chip-sm">MCP Server</span>
+                        </div>
+                        <p class="muted text-sm font-medium mb-5">Conversational BI Assistant on 2.5M+ Rows</p>
+                        <p class="muted text-sm leading-relaxed mb-6">A conversational SQL analyst built on Model Context Protocol (FastMCP) allowing natural language querying over a 9-table PostgreSQL retail star schema with 2.5M+ records.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="chip chip-sm">FastMCP</span><span class="chip chip-sm">PostgreSQL</span><span class="chip chip-sm">Streamlit</span><span class="chip chip-sm">Python</span><span class="chip chip-sm">SQL</span>
+                        </div>
+                        <p class="eyebrow !text-[11px] mb-3">Key Results</p>
+                        <ul class="space-y-2 mb-6 text-sm muted">
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Handles multi-table analytical aggregations with automatic schema context</span></li>
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Read-only validation layer preventing injection or destructive commands</span></li>
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Streamlit dashboard with interactive visualization and test query suite</span></li>
+                        </ul>
+                        <div class="well px-4 py-3 mb-6">
+                            <p class="eyebrow !text-[10px] mb-1">Impact</p>
+                            <p class="text-sm muted italic">"Enables non-technical stakeholders to query complex enterprise data directly without writing manual SQL joins."</p>
+                        </div>
+                        <div class="flex items-center gap-6 pt-4 border-t border-white/10 mt-auto">
+                            <button onclick="openChatWithPrompt('Explain the MCP-Based SQL Data Analyst project')" class="card-link"><span>✦</span>Ask Assistant</button>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Multi-Agent Shopping Advisor -->
+                    <article id="project-shopping" class="tile p-7 md:p-8 flex flex-col project-card scroll-mt-28" data-tags="LangGraph">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
+                            <h3 class="text-xl font-semibold">Multi-Agent Shopping Advisor</h3>
+                            <span class="chip chip-sm">Multi-Agent</span>
+                        </div>
+                        <p class="muted text-sm font-medium mb-5">LangGraph-Based Product Intelligence</p>
+                        <p class="muted text-sm leading-relaxed mb-6">A coordinated multi-agent system built with LangGraph using MongoDB and FAISS for vector semantic search, orchestrated by Groq LLaMA for personalized recommendations.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="chip chip-sm">LangGraph</span><span class="chip chip-sm">FAISS</span><span class="chip chip-sm">MongoDB</span><span class="chip chip-sm">Groq LLaMA</span><span class="chip chip-sm">Streamlit</span>
+                        </div>
+                        <p class="eyebrow !text-[11px] mb-3">Key Results</p>
+                        <ul class="space-y-2 mb-6 text-sm muted">
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Intent extraction node routing to specialist product recommender agents</span></li>
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>High-speed semantic search using FAISS vector indexing</span></li>
+                            <li class="flex gap-2.5"><span class="bullet"></span><span>Deterministic fallback filters preventing hallucinated price points</span></li>
+                        </ul>
+                        <div class="well px-4 py-3 mb-6">
+                            <p class="eyebrow !text-[10px] mb-1">Impact</p>
+                            <p class="text-sm muted italic">"Combines deterministic catalog constraints with generative reasoning for grounded, hallucination-free advice."</p>
+                        </div>
+                        <div class="flex items-center gap-6 pt-4 border-t border-white/10 mt-auto">
+                            <button onclick="openChatWithPrompt('How does the Multi-Agent Shopping Advisor pipeline work?')" class="card-link"><span>✦</span>Ask Assistant</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+            <div class="grabber"></div>
+        </div>
+    </section>
+
+    <!-- ===================== Skills ===================== -->
+    <section id="skills" class="py-20 px-4 md:px-8 scroll-mt-24">
+        <div class="window max-w-[1400px] mx-auto">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="glass p-6 md:p-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <p class="eyebrow mb-3">Tech Stack</p>
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Skills &amp; Technologies</h2>
+                    </div>
+                    <p class="muted max-w-sm text-sm">Full-stack AI/ML capability — from data preprocessing to production deployment.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="tile p-6">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center"><i class="fas fa-code"></i></div>
+                            <div><h3 class="font-semibold text-sm">Languages</h3><p class="dim text-xs">Core programming languages</p></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="chip chip-sm">Python</span><span class="chip chip-sm">SQL</span><span class="chip chip-sm">C++</span><span class="chip chip-sm">JavaScript</span><span class="chip chip-sm">TypeScript</span><span class="chip chip-sm">Dart</span>
+                        </div>
+                        <p class="dim text-xs mt-6 pt-4 border-t border-white/10"><span class="text-white">6</span> technologies</p>
+                    </div>
+                    <div class="tile p-6">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center"><i class="fas fa-brain"></i></div>
+                            <div><h3 class="font-semibold text-sm">Agentic &amp; ML Stack</h3><p class="dim text-xs">Autonomous agents &amp; models</p></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="chip chip-sm">LangGraph</span><span class="chip chip-sm">LangChain</span><span class="chip chip-sm">FastMCP</span><span class="chip chip-sm">RAG Pipelines</span><span class="chip chip-sm">PyTorch</span><span class="chip chip-sm">TensorFlow</span><span class="chip chip-sm">Scikit-learn</span><span class="chip chip-sm">Gemini 2.5 API</span>
+                        </div>
+                        <p class="dim text-xs mt-6 pt-4 border-t border-white/10"><span class="text-white">8</span> technologies</p>
+                    </div>
+                    <div class="tile p-6">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center"><i class="fas fa-eye"></i></div>
+                            <div><h3 class="font-semibold text-sm">Vision &amp; Multimodal</h3><p class="dim text-xs">Image &amp; voice architectures</p></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="chip chip-sm">CLIP</span><span class="chip chip-sm">BLIP-2</span><span class="chip chip-sm">YOLOv8</span><span class="chip chip-sm">OpenCV</span><span class="chip chip-sm">Deepgram (STT)</span><span class="chip chip-sm">ElevenLabs (TTS)</span><span class="chip chip-sm">TensorRT</span>
+                        </div>
+                        <p class="dim text-xs mt-6 pt-4 border-t border-white/10"><span class="text-white">7</span> technologies</p>
+                    </div>
+                    <div class="tile p-6">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center"><i class="fas fa-database"></i></div>
+                            <div><h3 class="font-semibold text-sm">Backend &amp; DB</h3><p class="dim text-xs">APIs, data &amp; deployment</p></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="chip chip-sm">FastAPI</span><span class="chip chip-sm">PostgreSQL</span><span class="chip chip-sm">Weaviate</span><span class="chip chip-sm">MongoDB Atlas</span><span class="chip chip-sm">FAISS</span><span class="chip chip-sm">Redis</span><span class="chip chip-sm">Docker</span>
+                        </div>
+                        <p class="dim text-xs mt-6 pt-4 border-t border-white/10"><span class="text-white">7</span> technologies</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grabber"></div>
+        </div>
+    </section>
+
+    <!-- ===================== Experience ===================== -->
+    <section id="experience" class="py-20 px-4 md:px-8 scroll-mt-24">
+        <div class="window max-w-[1400px] mx-auto">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="glass p-6 md:p-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <p class="eyebrow mb-3">Background</p>
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Work Experience</h2>
+                    </div>
+                    <p class="muted max-w-sm text-sm">Proven commercial track record designing, optimizing, and deploying AI systems.</p>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute left-[11px] md:left-1/2 md:-translate-x-px top-1 bottom-1 w-px bg-white/15"></div>
+
+                    <!-- Role 1: Nexariza -->
+                    <div class="relative flex flex-col md:flex-row md:items-start gap-6 mb-10">
+                        <div class="orb absolute left-0 md:left-1/2 md:-translate-x-1/2 w-6 h-6 mt-1 z-10"></div>
+                        <div class="hidden md:block w-1/2 pr-12 text-right pt-1">
+                            <p class="font-semibold">Jan 2025 — Present</p>
+                            <p class="dim text-xs">Lahore, Pakistan</p>
+                        </div>
+                        <div class="ml-12 md:ml-0 md:w-1/2 md:pl-12">
+                            <div class="tile p-6">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center"><i class="fas fa-briefcase"></i></div>
+                                    <div>
+                                        <h3 class="font-semibold text-lg">AI/ML Engineer</h3>
+                                        <p class="text-sm" style="color: var(--accent)">Nexariza AI • Full-time</p>
+                                        <p class="dim text-xs md:hidden mt-1">Jan 2025 — Present • Lahore</p>
+                                    </div>
+                                </div>
+                                <p class="muted text-sm leading-relaxed mb-4">Leading end-to-end development of production AI applications, including stateful multi-agent systems (LangGraph), voice-driven candidate screening workflows (Deepgram &amp; ElevenLabs), and multimodal vector search.</p>
+                                <ul class="space-y-2 mb-4 text-sm muted">
+                                    <li class="flex gap-2.5"><span class="bullet"></span><span>Built production-grade multi-agent architectures and RAG pipelines</span></li>
+                                    <li class="flex gap-2.5"><span class="bullet"></span><span>Engineered voice AI workflows integrating Deepgram STT and ElevenLabs TTS</span></li>
+                                </ul>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="chip chip-sm">LangGraph</span><span class="chip chip-sm">FastAPI</span><span class="chip chip-sm">Weaviate</span><span class="chip chip-sm">Voice AI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Role 2: Arch Technology Solutions -->
+                    <div class="relative flex flex-col md:flex-row md:items-start gap-6 mb-10">
+                        <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-6 h-6 mt-1 z-10 rounded-full bg-white/80 border-4 border-[#3a3650]"></div>
+                        <div class="ml-12 md:ml-0 md:w-1/2 md:pr-12">
+                            <div class="tile p-6">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center"><i class="fas fa-camera"></i></div>
+                                    <div>
+                                        <h3 class="font-semibold text-lg">Computer Vision Engineer</h3>
+                                        <p class="muted text-sm">Arch Technology Solutions</p>
+                                        <p class="dim text-xs mt-1">Aug 2025 — Oct 2025 • Islamabad</p>
+                                    </div>
+                                </div>
+                                <p class="muted text-sm leading-relaxed mb-4">Developed and optimized real-time computer vision algorithms using Python, OpenCV, and YOLOv8 for automated object recognition and visual inspection tasks.</p>
+                                <ul class="space-y-2 mb-4 text-sm muted">
+                                    <li class="flex gap-2.5"><span class="bullet"></span><span>Applied advanced data augmentation to boost dataset diversity and prevent overfit</span></li>
+                                    <li class="flex gap-2.5"><span class="bullet"></span><span>Streamlined inference pipeline latency for edge and CPU deployment</span></li>
+                                </ul>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="chip chip-sm">YOLOv8</span><span class="chip chip-sm">OpenCV</span><span class="chip chip-sm">Python</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden md:block w-1/2 pl-12 pt-1">
+                            <p class="font-semibold">Aug 2025 — Oct 2025</p>
+                            <p class="dim text-xs">Islamabad, Pakistan</p>
+                        </div>
+                    </div>
+
+                    <!-- Role 3: Elevvo Pathways -->
+                    <div class="relative flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-6 h-6 mt-1 z-10 rounded-full bg-white/40 border-4 border-[#3a3650]"></div>
+                        <div class="hidden md:block w-1/2 pr-12 text-right pt-1">
+                            <p class="font-semibold">Aug 2025 — Nov 2025</p>
+                            <p class="dim text-xs">Cairo, Egypt (Remote)</p>
+                        </div>
+                        <div class="ml-12 md:ml-0 md:w-1/2 md:pl-12">
+                            <div class="tile p-6">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center"><i class="fas fa-laptop-code"></i></div>
+                                    <div>
+                                        <h3 class="font-semibold text-lg">Machine Learning Intern</h3>
+                                        <p class="muted text-sm">Elevvo Pathways • Remote</p>
+                                        <p class="dim text-xs md:hidden mt-1">Aug 2025 — Nov 2025</p>
+                                    </div>
+                                </div>
+                                <p class="muted text-sm leading-relaxed mb-4">Built predictive machine learning models to analyze and forecast data patterns using TensorFlow and Scikit-learn, executing full EDA, feature selection, and evaluation pipelines.</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="chip chip-sm">TensorFlow</span><span class="chip chip-sm">Scikit-learn</span><span class="chip chip-sm">Pandas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="grabber"></div>
+        </div>
+    </section>
+
+    <!-- ===================== Education & Certifications ===================== -->
+    <section id="about" class="py-20 px-4 md:px-8 scroll-mt-24">
+        <div class="window max-w-[1400px] mx-auto">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="glass p-6 md:p-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <p class="eyebrow mb-3">Credentials</p>
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Education &amp; Certifications</h2>
+                    </div>
+                    <p class="muted max-w-sm text-sm">Rigorous academic foundation in Artificial Intelligence coupled with accredited industry credentials.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5 mb-10">
+                    <div class="tile p-7 md:p-8">
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-xl"><i class="fas fa-graduation-cap"></i></div>
+                            <div>
+                                <h3 class="font-bold text-xl">B.S. Artificial Intelligence</h3>
+                                <p class="muted text-sm">University of Central Punjab (UCP) • Lahore</p>
+                                <p class="dim text-xs mt-0.5">Graduation: 06/2026</p>
+                            </div>
+                        </div>
+                        <p class="muted text-sm leading-relaxed mb-4"><span class="text-white font-medium">Core Curriculum:</span> Machine Learning, Deep Neural Networks, Computer Vision, Multi-Agent Systems, NLP, Data Structures &amp; Algorithms, Statistics.</p>
+                        <p class="text-xs flex items-center gap-2" style="color: var(--accent)"><i class="fas fa-circle-check"></i>Capstone Project: Findify (Multimodal Product Discovery Platform)</p>
+                    </div>
+                    <div class="tile p-7 md:p-8">
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-xl"><i class="fas fa-certificate"></i></div>
+                            <div>
+                                <h3 class="font-bold text-xl">Certifications</h3>
+                                <p class="muted text-sm">Anthropic · DeepLearning.AI &amp; Stanford Online</p>
+                                <p class="dim text-xs mt-0.5">4 credentials · 2025–2026</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-4 text-sm muted">
+                            <li class="flex items-start gap-2"><i class="fas fa-check mt-1 text-xs" style="color: var(--accent)"></i><span><strong class="text-white">Model Context Protocol: Advanced Topics</strong><br>Anthropic · Issued 06/2026 · <span class="font-mono text-xs dim">ID xxvrbwk85atm</span></span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check mt-1 text-xs" style="color: var(--accent)"></i><span><strong class="text-white">AI Fluency Framework &amp; Foundations</strong><br>Anthropic · Issued 06/2026 · <span class="font-mono text-xs dim">ID dy4zeu6zkrkf</span></span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check mt-1 text-xs" style="color: var(--accent)"></i><span><strong class="text-white">Claude 101</strong><br>Anthropic · Issued 06/2026 · <span class="font-mono text-xs dim">ID i7hh87gn6ckh</span></span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check mt-1 text-xs" style="color: var(--accent)"></i><span><strong class="text-white">Supervised Machine Learning: Regression and Classification</strong><br>DeepLearning.AI &amp; Stanford Online · Issued 07/2025 · <span class="font-mono text-xs dim">ID P4RYZKX7Z081</span><br>First course of Andrew Ng's Machine Learning Specialization: linear and logistic regression.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="well p-8 max-w-xl mx-auto text-center">
+                    <p class="text-lg font-semibold mb-2">Want the complete picture?</p>
+                    <p class="muted text-sm mb-6">Download my verified resume for complete details on projects, work experience, and technical achievements.</p>
+                    <a href="Ahmad_Ibrahim_Resume.pdf" download="Ahmad_Ibrahim_Resume.pdf" class="btn btn-light"><i class="fas fa-download"></i>Download Resume (PDF)</a>
+                </div>
+            </div>
+            <div class="grabber"></div>
+        </div>
+    </section>
+
+    <!-- ===================== Contact ===================== -->
+    <section id="contact" class="pt-20 pb-10 px-4 md:px-8 scroll-mt-24">
+        <div class="window max-w-[1400px] mx-auto">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="glass p-6 md:p-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <p class="eyebrow mb-3">Get in Touch</p>
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Let's Build Together</h2>
+                    </div>
+                    <p class="muted max-w-sm text-sm">Whether it's an engineering role, multi-agent AI pipeline, or collaboration — my inbox is always open.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-5 mb-10">
+                    <a href="mailto:ai7031792@gmail.com" class="tile p-6 block group">
+                        <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center mb-5"><i class="fas fa-envelope"></i></div>
+                        <h3 class="font-semibold text-lg mb-1">Email</h3>
+                        <p class="text-sm mb-3 break-all" style="color: var(--accent)">ai7031792@gmail.com</p>
+                        <p class="dim text-xs">Direct inbox for opportunities &amp; inquiries</p>
+                        <p class="text-xs font-medium mt-5 opacity-0 group-hover:opacity-100 transition">Send Email <i class="fas fa-arrow-right text-[10px]"></i></p>
                     </a>
+                    <a href="https://linkedin.com/in/ahmad-ibrahim-226426322" target="_blank" rel="noopener noreferrer" class="tile p-6 block group">
+                        <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center mb-5"><i class="fab fa-linkedin-in"></i></div>
+                        <h3 class="font-semibold text-lg mb-1">LinkedIn</h3>
+                        <p class="text-sm mb-3" style="color: var(--accent)">ahmad-ibrahim-226426322</p>
+                        <p class="dim text-xs">Connect for networking &amp; professional updates</p>
+                        <p class="text-xs font-medium mt-5 opacity-0 group-hover:opacity-100 transition">Open Profile <i class="fas fa-arrow-right text-[10px]"></i></p>
+                    </a>
+                    <div class="tile p-6">
+                        <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center mb-5"><i class="fas fa-phone"></i></div>
+                        <h3 class="font-semibold text-lg mb-1">Phone / WhatsApp</h3>
+                        <p class="text-sm mb-3" style="color: var(--accent)">+92 312 7118 899</p>
+                        <p class="dim text-xs">Available for calls and direct messaging</p>
+                        <p class="dim text-xs mt-5">Lahore, Pakistan (PKT)</p>
+                    </div>
+                </div>
+
+                <div class="well p-8 max-w-xl mx-auto text-center">
+                    <p class="text-lg font-semibold mb-2">Not sure where to start?</p>
+                    <p class="muted text-sm mb-6">Chat with Ahmad's Assistant — powered live by Google Gemini 2.5 Flash with full knowledge of projects, skills, and availability.</p>
+                    <button onclick="openChatWithPrompt('Hello! What are Ahmad\'s primary specialties and projects?')" class="btn btn-glass"><span>✦</span>Open Ahmad Assistant</button>
                 </div>
             </div>
+            <div class="grabber"></div>
         </div>
+
+        <!-- Footer -->
+        <footer class="max-w-[1400px] mx-auto mt-14 px-2 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <p class="dim">© 2026 Ahmad Ibrahim</p>
+            <div class="flex items-center gap-2 dim">
+                <span class="status-dot !w-1.5 !h-1.5"></span>
+                <span>Systems Operational</span>
+            </div>
+        </footer>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-28 px-6 relative bg-transparent border-t border-brand-border/40 z-10">
-        <div class="w-full max-w-[1500px] mx-auto px-6 md:px-12 relative z-10">
-            
-            <div class="mb-16 reveal visible">
-                <div class="flex items-center gap-4 mb-4">
-                    <p class="text-brand-primary font-mono text-sm uppercase tracking-widest">// get in touch</p>
-                    <div class="h-px bg-brand-border flex-grow max-w-[200px]"></div>
-                </div>
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <h2 class="text-4xl md:text-5xl font-bold text-brand-text">Let's Build Together</h2>
-                    <p class="text-brand-muted max-w-sm text-sm">Whether it's an engineering role, multi-agent AI pipeline, or collaboration — my inbox is always open.</p>
-                </div>
-            </div>
+    </main>
 
-            <div class="grid md:grid-cols-3 gap-5 mb-16">
-                <!-- Contact Card 1: Email -->
-                <a href="mailto:ai7031792@gmail.com" class="card-graphite p-6 block group">
-                    <div class="p-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-brand-border w-fit mb-5 group-hover:bg-brand-primary group-hover:border-brand-primary transition-colors duration-300">
-                        <i class="fas fa-envelope text-brand-text group-hover:text-white"></i>
-                    </div>
-                    <h3 class="font-semibold text-brand-text mb-1 text-lg">Email</h3>
-                    <p class="font-mono text-sm mb-3 text-brand-primary">ai7031792@gmail.com</p>
-                    <p class="text-brand-dim text-xs">Direct inbox for opportunities &amp; inquiries</p>
-                    <div class="flex items-center gap-1 mt-5 text-xs font-medium text-brand-text opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <span>Send Email</span>
-                        <i class="fas fa-arrow-right text-[10px]"></i>
-                    </div>
-                </a>
-
-                <!-- Contact Card 2: LinkedIn -->
-                <a href="https://linkedin.com/in/ahmad-ibrahim-226426322" target="_blank" rel="noopener noreferrer" class="card-graphite p-6 block group">
-                    <div class="p-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-brand-border w-fit mb-5 group-hover:bg-brand-primary group-hover:border-brand-primary transition-colors duration-300">
-                        <i class="fab fa-linkedin-in text-brand-text group-hover:text-white"></i>
-                    </div>
-                    <h3 class="font-semibold text-brand-text mb-1 text-lg">LinkedIn</h3>
-                    <p class="font-mono text-sm mb-3 text-brand-primary">ahmad-ibrahim-226426322</p>
-                    <p class="text-brand-dim text-xs">Connect for networking &amp; professional updates</p>
-                    <div class="flex items-center gap-1 mt-5 text-xs font-medium text-brand-text opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <span>Open Profile</span>
-                        <i class="fas fa-arrow-right text-[10px]"></i>
-                    </div>
-                </a>
-
-                <!-- Contact Card 3: Phone / Direct -->
-                <div class="card-graphite p-6 block group">
-                    <div class="p-3 rounded-xl bg-[rgba(255,255,255,0.03)] border border-brand-border w-fit mb-5 group-hover:bg-brand-primary group-hover:border-brand-primary transition-colors duration-300">
-                        <i class="fas fa-phone text-brand-text group-hover:text-white"></i>
-                    </div>
-                    <h3 class="font-semibold text-brand-text mb-1 text-lg">Phone / WhatsApp</h3>
-                    <p class="font-mono text-sm mb-3 text-brand-primary">+92 312 7118 899</p>
-                    <p class="text-brand-dim text-xs">Available for calls and direct messaging</p>
-                    <div class="flex items-center gap-1 mt-5 text-xs font-medium text-brand-text">
-                        <span class="text-brand-dim font-mono">Lahore, Pakistan (PKT)</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Chat Assistant Prompt Box -->
-            <div class="text-center">
-                <div class="inline-block card-graphite p-8 max-w-xl w-full">
-                    <p class="text-brand-text text-lg mb-2 font-semibold">Not sure where to start?</p>
-                    <p class="text-brand-muted mb-6 text-sm">Chat with Ahmad's Assistant — powered live by Google Gemini 2.5 Flash with full knowledge of projects, skills, and availability.</p>
-                    <button onclick="openChatWithPrompt('Hello! What are Ahmad\'s primary specialties and projects?')" class="btn-outline inline-flex items-center gap-2">
-                        <i class="fas fa-robot text-brand-primary"></i>
-                        <span>Open Ahmad Assistant</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Footer Bottom Line -->
-            <div class="mt-24 pt-8 border-t border-brand-border text-center flex flex-col sm:flex-row justify-between items-center gap-4">
-                <p class="text-brand-dim text-xs font-mono">© 2026 Ahmad Ibrahim</p>
-                <div class="flex items-center gap-2 text-xs font-mono text-brand-dim">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    <span>Systems Operational</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Floating Chatbot Toggle Button -->
-    <button id="chat-open-btn" class="fixed bottom-6 right-6 z-50 group" aria-label="Open Ahmad Assistant">
-        <span class="absolute inset-0 rounded-full bg-brand-primary/20 ping-slow"></span>
-        <div class="relative w-14 h-14 bg-brand-primary rounded-full flex items-center justify-center shadow-lg shadow-brand-primary/30 group-hover:shadow-brand-primary/50 group-hover:scale-105 transition-all duration-300">
-            <i class="fas fa-message text-white text-lg"></i>
-        </div>
-        <div class="absolute bottom-full right-0 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-            <div class="bg-brand-card border border-brand-border text-brand-text text-xs font-mono rounded-lg px-3 py-2 whitespace-nowrap shadow-lg">
-                Chat with Ahmad Assistant
-            </div>
-        </div>
+    <!-- Floating chat button -->
+    <button id="chat-open-btn" class="fixed bottom-6 right-6 z-50" aria-label="Open Ahmad Assistant">
+        <span class="orb w-14 h-14 text-base">AI</span>
     </button>
 
-    <!-- Chatbot Window -->
+    <!-- Chat window -->
     <div id="chat-window"
-        class="chat-window chat-hidden fixed bottom-6 right-6 z-50 w-[92vw] sm:w-[400px] h-[550px] max-h-[85vh] bg-[#111214] border border-brand-border rounded-2xl shadow-2xl flex flex-col overflow-hidden backdrop-blur-2xl">
-        
-        <!-- Header -->
-        <div class="p-4 border-b border-brand-border flex justify-between items-center bg-[#17181B]">
+        class="chat-window chat-hidden glass chat-panel fixed bottom-6 right-6 z-50 w-[92vw] sm:w-[400px] h-[560px] max-h-[85vh] flex flex-col overflow-hidden" style="border-radius: 32px;">
+
+        <div class="px-5 py-4 border-b border-white/10 flex justify-between items-center">
             <div class="flex items-center gap-3">
                 <div class="relative">
-                    <div class="w-8 h-8 rounded-full bg-brand-primary flex items-center justify-center text-white text-xs font-bold">
-                        <i class="fas fa-sparkles"></i>
-                    </div>
-                    <span class="absolute bottom-0 right-0 w-2 h-2 bg-emerald-500 border border-[#111214] rounded-full"></span>
+                    <span class="orb w-9 h-9 text-xs">AI</span>
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-[#2c2a3c]" style="background: var(--live)"></span>
                 </div>
                 <div>
-                    <div class="text-sm font-semibold text-white">Ahmad Assistant</div>
-                    <div class="text-[10px] font-mono text-brand-muted">Powered by Gemini 2.5 Flash</div>
+                    <div class="text-sm font-semibold">Ahmad Assistant</div>
+                    <div class="text-[11px] dim">Powered by Gemini 2.5 Flash</div>
                 </div>
             </div>
-            
             <div class="flex items-center gap-1">
-                <button id="chat-clear-btn" title="Clear Chat" class="p-1.5 text-brand-dim hover:text-white rounded-lg hover:bg-white/5 transition">
-                    <i class="fas fa-trash-can text-xs"></i>
-                </button>
-                <button id="chat-close-btn" title="Close" class="p-1.5 text-brand-dim hover:text-white rounded-lg hover:bg-white/5 transition">
-                    <i class="fas fa-xmark text-sm"></i>
-                </button>
+                <button id="chat-clear-btn" title="Clear Chat" class="w-8 h-8 rounded-full dim hover:text-white hover:bg-white/10 transition"><i class="fas fa-trash-can text-xs"></i></button>
+                <button id="chat-close-btn" title="Close" class="w-8 h-8 rounded-full dim hover:text-white hover:bg-white/10 transition"><i class="fas fa-xmark text-sm"></i></button>
             </div>
         </div>
 
-        <!-- Messages Area -->
         <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 text-sm">
             <div class="flex justify-start">
-                <div class="chat-bubble-bot max-w-[85%] p-3.5 rounded-2xl rounded-tl-none bg-[#17181B] border border-brand-border text-brand-text text-sm leading-relaxed">
+                <div class="bubble bubble-bot chat-bubble-bot">
                     👋 <strong>Hello!</strong> I am Ahmad Ibrahim's portfolio assistant.<br><br>
                     You can ask me about his <strong>AI projects</strong> (Clinical Coding Agent, Findify, Recruiter, MCP SQL), <strong>LangGraph &amp; Computer Vision</strong> work, experience at <strong>Nexariza</strong>, or how to <strong>download his resume</strong>!
                 </div>
             </div>
         </div>
 
-        <!-- Quick Query Chips -->
-        <div class="px-4 py-2 border-t border-brand-border/60 flex gap-2 overflow-x-auto no-scrollbar bg-[#0B0B0C]">
-            <button class="chat-quick-btn flex-shrink-0 text-xs font-mono text-brand-muted border border-brand-border bg-white/[0.02] px-3 py-1 rounded-full hover:border-white/20 hover:text-white transition"
-                data-query="How can I download Ahmad's resume?">📄 Download Resume</button>
-            <button class="chat-quick-btn flex-shrink-0 text-xs font-mono text-brand-muted border border-brand-border bg-white/[0.02] px-3 py-1 rounded-full hover:border-white/20 hover:text-white transition"
-                data-query="What are Ahmad's flagship AI projects?">🚀 Projects</button>
-            <button class="chat-quick-btn flex-shrink-0 text-xs font-mono text-brand-muted border border-brand-border bg-white/[0.02] px-3 py-1 rounded-full hover:border-white/20 hover:text-white transition"
-                data-query="Tell me about his LangGraph and Agentic AI work">🤖 LangGraph</button>
-            <button class="chat-quick-btn flex-shrink-0 text-xs font-mono text-brand-muted border border-brand-border bg-white/[0.02] px-3 py-1 rounded-full hover:border-white/20 hover:text-white transition"
-                data-query="What is his work experience at Nexariza?">💼 Nexariza Exp</button>
+        <div class="px-4 py-2.5 border-t border-white/10 flex gap-2 overflow-x-auto no-scrollbar">
+            <button class="chat-quick-btn chip chip-sm flex-shrink-0 hover:bg-white/20 transition" data-query="How can I download Ahmad's resume?">📄 Download Resume</button>
+            <button class="chat-quick-btn chip chip-sm flex-shrink-0 hover:bg-white/20 transition" data-query="What are Ahmad's flagship AI projects?">🚀 Projects</button>
+            <button class="chat-quick-btn chip chip-sm flex-shrink-0 hover:bg-white/20 transition" data-query="Tell me about his LangGraph and Agentic AI work">🤖 LangGraph</button>
+            <button class="chat-quick-btn chip chip-sm flex-shrink-0 hover:bg-white/20 transition" data-query="What is his work experience at Nexariza?">💼 Nexariza Exp</button>
         </div>
 
-        <!-- Input Box -->
-        <div class="p-3 border-t border-brand-border flex items-center gap-2 bg-[#17181B]">
-            <input type="text" id="chat-input" placeholder="Ask anything about Ahmad's work..."
-                autocomplete="off"
-                class="flex-1 bg-[#111214] border border-brand-border rounded-xl px-4 py-2.5 text-sm text-white placeholder-brand-dim focus:outline-none focus:border-brand-primary/50 transition">
-            <button id="chat-send-btn"
-                class="w-10 h-10 bg-brand-primary rounded-xl flex items-center justify-center text-white hover:bg-brand-primary-hover transition flex-shrink-0">
-                <i class="fas fa-paper-plane text-xs"></i>
-            </button>
+        <div class="p-3 border-t border-white/10 flex items-center gap-2">
+            <input type="text" id="chat-input" placeholder="Ask anything about Ahmad's work..." autocomplete="off" maxlength="2000"
+                class="flex-1 bg-white/10 border border-white/10 rounded-full px-4 py-2.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-white/30 transition">
+            <button id="chat-send-btn" class="ask-send !w-10 !h-10" aria-label="Send"><i class="fas fa-arrow-up text-xs"></i></button>
         </div>
     </div>
 
-    <!-- Interactive Scripts -->
     <script>
         // ====================================================
-        // 1. Interactive Star/Grid Particle Canvas Background
+        // 1. Top nav: hidden while the spatial hero is on screen (wide layouts only)
         // ====================================================
-        const canvas = document.getElementById('bg-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        let mouse = { x: -1000, y: -1000, radius: 130 };
-        const spotlight = document.getElementById('mouse-spotlight');
-
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-            if (spotlight) {
-                spotlight.style.background = `radial-gradient(circle 380px at ${e.clientX}px ${e.clientY}px, rgba(59, 130, 246, 0.065), transparent 75%)`;
-            }
-        });
-
-        window.addEventListener('mouseleave', () => {
-            mouse.x = -1000;
-            mouse.y = -1000;
-            if (spotlight) spotlight.style.background = 'transparent';
-        });
-
-        class NeuralNode {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.6;
-                this.vy = (Math.random() - 0.5) * 0.6;
-                this.radius = Math.random() * 1.8 + 0.8;
-                this.isBlue = Math.random() > 0.45;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-
-                if (mouse.x > 0 && mouse.y > 0) {
-                    const dx = mouse.x - this.x;
-                    const dy = mouse.y - this.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < mouse.radius) {
-                        const force = (mouse.radius - dist) / mouse.radius;
-                        this.x -= (dx / dist) * force * 2;
-                        this.y -= (dy / dist) * force * 2;
-                    }
-                }
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = this.isBlue ? 'rgba(59, 130, 246, 0.7)' : 'rgba(255, 255, 255, 0.45)';
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const count = Math.min(Math.floor((canvas.width * canvas.height) / 16000), 85);
-            for (let i = 0; i < count; i++) {
-                particles.push(new NeuralNode());
-            }
-        }
-        initParticles();
-        window.addEventListener('resize', initParticles);
-
-        function animateBg() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // Connect neighboring nodes with faint lines
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < 115) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 115) * 0.16})`;
-                        ctx.lineWidth = 0.7;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-
-                // Connect to mouse cursor
-                if (mouse.x > 0 && mouse.y > 0) {
-                    const dx = mouse.x - particles[i].x;
-                    const dy = mouse.y - particles[i].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < mouse.radius) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / mouse.radius) * 0.28})`;
-                        ctx.lineWidth = 0.9;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.stroke();
-                    }
-                }
-
-                particles[i].update();
-                particles[i].draw();
-            }
-            requestAnimationFrame(animateBg);
-        }
-        animateBg();
+        const navbar = document.getElementById('navbar');
+        const hero = document.getElementById('home');
+        const wide = window.matchMedia('(min-width: 1280px)');
+        let heroVisible = true;
+        function updateNav() { navbar.classList.toggle('nav-away', wide.matches && heroVisible); }
+        new IntersectionObserver(([entry]) => { heroVisible = entry.intersectionRatio > 0.35; updateNav(); },
+            { threshold: [0, 0.35, 1] }).observe(hero);
+        wide.addEventListener('change', updateNav);
+        updateNav();
 
         // ====================================================
-        // 2. Dynamic Typewriter Role
-        // ====================================================
-        const typewriterEl = document.getElementById('typewriter-role');
-        const roles = [
-            'Autonomous AI Agents',
-            'LangGraph Architectures',
-            'CLIP & BLIP-2 Vision',
-            'Production RAG Pipelines',
-            'MCP Server Tooling'
-        ];
-        let roleIdx = 0;
-        let charIdx = 0;
-        let isDeleting = false;
-
-        function typeLoop() {
-            const current = roles[roleIdx];
-            if (isDeleting) {
-                typewriterEl.textContent = current.substring(0, charIdx - 1);
-                charIdx--;
-            } else {
-                typewriterEl.textContent = current.substring(0, charIdx + 1);
-                charIdx++;
-            }
-
-            let speed = isDeleting ? 30 : 65;
-
-            if (!isDeleting && charIdx === current.length) {
-                speed = 2000;
-                isDeleting = true;
-            } else if (isDeleting && charIdx === 0) {
-                isDeleting = false;
-                roleIdx = (roleIdx + 1) % roles.length;
-                speed = 350;
-            }
-
-            setTimeout(typeLoop, speed);
-        }
-        typeLoop();
-
-        // ====================================================
-        // 3. Project Category Filter
+        // 2. Project category filter
         // ====================================================
         const filterButtons = document.querySelectorAll('.filter-btn');
         const projectCards = document.querySelectorAll('.project-card');
 
         filterButtons.forEach(btn => {
             btn.addEventListener('click', () => {
-                filterButtons.forEach(b => {
-                    b.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-medium border font-mono bg-transparent border-brand-border text-brand-muted hover:border-[rgba(255,255,255,0.2)] hover:text-brand-text transition-all duration-200';
-                });
-                btn.className = 'filter-btn px-3 py-1.5 rounded-full text-xs font-medium border font-mono bg-brand-text border-brand-text text-brand-bg transition-all duration-200';
-
+                filterButtons.forEach(b => b.classList.toggle('is-active', b === btn));
                 const filter = btn.getAttribute('data-filter');
-
                 projectCards.forEach(card => {
-                    const tags = card.getAttribute('data-tags') || '';
-                    if (filter === 'all' || tags.includes(filter)) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
+                    const tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+                    card.style.display = (filter === 'all' || tags.includes(filter)) ? 'flex' : 'none';
                 });
             });
         });
 
         // ====================================================
-        // 4. Gemini 2.5 Flash AI Assistant Logic
+        // 3. Gemini 2.5 Flash assistant (via the /api/chat serverless function)
         // ====================================================
         const CHAT_API_URL = '/api/chat';
-
         let chatHistory = [];
 
         const chatOpenBtn = document.getElementById('chat-open-btn');
@@ -1500,19 +920,19 @@
             chatHistory = [];
             chatMessages.innerHTML = `
                 <div class="flex justify-start">
-                    <div class="chat-bubble-bot max-w-[85%] p-3.5 rounded-2xl rounded-tl-none bg-[#17181B] border border-brand-border text-brand-text text-sm leading-relaxed">
+                    <div class="bubble bubble-bot chat-bubble-bot">
                         🧹 Conversation cleared. Ask anything about Ahmad's AI projects, stack, or experience!
                     </div>
                 </div>
             `;
         });
 
-        function parseMarkdown(text) {
-            let str = text
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
+        function escapeHtml(text) {
+            return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
 
+        function parseMarkdown(text) {
+            let str = escapeHtml(text);
             str = str.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
             str = str.replace(/`([^`]+)`/g, '<code>$1</code>');
             str = str.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
@@ -1521,69 +941,54 @@
             str = str.replace(/\[([^\]]+)\]\(([^)\s"]+)\)/g, (m, label, url) =>
                 // only web, mail and same-site links; anything else (e.g. javascript:) stays plain text
                 /^(https?:\/\/|mailto:)/i.test(url) || /^[\w.\/-]+$/.test(url)
-                    ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-brand-primary underline">${label}</a>`
+                    ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
                     : label);
             str = str.replace(/\n/g, '<br>');
             return str;
         }
 
         function appendChatMessage(text, sender) {
-            const div = document.createElement('div');
-            div.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
-
+            const row = document.createElement('div');
+            row.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+            const bubble = document.createElement('div');
             if (sender === 'user') {
-                const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
-                div.innerHTML = `
-                    <div class="max-w-[85%] p-3.5 rounded-2xl rounded-tr-none bg-brand-primary text-white text-sm leading-relaxed shadow-sm">
-                        ${escaped}
-                    </div>
-                `;
+                bubble.className = 'bubble bubble-user';
+                bubble.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
             } else {
-                div.innerHTML = `
-                    <div class="chat-bubble-bot max-w-[85%] p-3.5 rounded-2xl rounded-tl-none bg-[#17181B] border border-brand-border text-brand-text text-sm leading-relaxed shadow-sm">
-                        ${parseMarkdown(text)}
-                    </div>
-                `;
+                bubble.className = 'bubble bubble-bot chat-bubble-bot';
+                bubble.innerHTML = parseMarkdown(text);
             }
-            chatMessages.appendChild(div);
+            row.appendChild(bubble);
+            chatMessages.appendChild(row);
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
         async function queryGeminiApi(prompt) {
-            // Indicator
             const indicator = document.createElement('div');
             indicator.className = 'flex justify-start';
             indicator.id = 'chat-indicator';
             indicator.innerHTML = `
-                <div class="p-3 rounded-2xl rounded-tl-none bg-[#17181B] border border-brand-border text-xs flex items-center gap-2 text-brand-muted">
-                    <span class="w-2 h-2 bg-brand-primary rounded-full animate-ping"></span>
+                <div class="bubble bubble-bot flex items-center gap-2 !text-xs muted">
+                    <span class="w-2 h-2 rounded-full animate-ping" style="background: #c7d2fe"></span>
                     <span>Gemini thinking...</span>
                 </div>
             `;
             chatMessages.appendChild(indicator);
             chatMessages.scrollTop = chatMessages.scrollHeight;
 
-            chatHistory.push({
-                role: 'user',
-                parts: [{ text: prompt }]
-            });
-
-            const body = { contents: chatHistory };
+            chatHistory.push({ role: 'user', parts: [{ text: prompt }] });
 
             try {
                 const res = await fetch(CHAT_API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(body)
+                    body: JSON.stringify({ contents: chatHistory })
                 });
                 const data = await res.json();
                 indicator.remove();
 
                 if (res.ok && data.reply) {
-                    chatHistory.push({
-                        role: 'model',
-                        parts: [{ text: data.reply }]
-                    });
+                    chatHistory.push({ role: 'model', parts: [{ text: data.reply }] });
                     appendChatMessage(data.reply, 'bot');
                 } else {
                     // drop the unanswered turn so history keeps alternating user/model
@@ -1619,11 +1024,20 @@
             });
         });
 
-        window.openChatWithPrompt = function(promptText) {
+        window.openChatWithPrompt = function (promptText) {
             openChat();
             appendChatMessage(promptText, 'user');
             queryGeminiApi(promptText);
         };
+
+        // Hero ask bar: sends what was typed, or the suggestion shown as placeholder
+        document.getElementById('ask-bar').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('ask-input');
+            const q = input.value.trim() || 'Tell me about the LangGraph projects';
+            input.value = '';
+            openChatWithPrompt(q);
+        });
     </script>
 </body>
 
